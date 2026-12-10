@@ -509,19 +509,23 @@
       min-height: 215mm;
     }
 
+    /* Kop surat: dirapatkan ke bagian atas, logo dan tipografi dibuat proporsional. */
     .kop-container {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12pt;
-      padding-bottom: 6pt;
-      margin-bottom: 12pt;
+      gap: 8pt;
+      padding-bottom: 5pt;
+      margin-top: -7mm;
+      margin-bottom: 10pt;
+      min-width: 0;
     }
     .kop-container.kop-center {
       flex-direction: column;
+      align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 4pt;
+      gap: 2pt;
     }
     .kop-container.border-double {
       border-bottom: 4px double #000;
@@ -529,38 +533,45 @@
     .kop-container.border-thick-thin {
       border-bottom: 2.5pt solid #000;
       box-shadow: 0 1.5pt 0 #fff, 0 2.5pt 0 #000;
-      margin-bottom: 16pt;
+      margin-bottom: 14pt;
     }
     .kop-container.border-single {
       border-bottom: 1.2pt solid #000;
     }
     .kop-logo {
-      height: var(--kop-logo-size, 28mm);
+      height: min(var(--kop-logo-size, 34mm), 29mm);
       width: auto;
-      max-width: 48mm;
+      max-width: 42mm;
+      max-height: 29mm;
       object-fit: contain;
-      flex-shrink: 0;
+      flex: 0 0 auto;
+      margin: 0;
     }
     .kop-container.kop-center .kop-logo {
-      height: calc(var(--kop-logo-size, 28mm) * 0.9);
+      height: min(calc(var(--kop-logo-size, 34mm) * 0.82), 25mm);
       width: auto;
-      max-width: 48mm;
-      margin-bottom: 3pt;
+      max-width: 42mm;
+      max-height: 25mm;
+      margin: 0 0 2pt;
     }
     .kop-spacer {
-      width: var(--kop-logo-size, 28mm);
-      flex-shrink: 0;
+      width: 6mm;
+      flex: 0 0 6mm;
     }
     .kop-text {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
       text-align: center;
-      line-height: 1.18;
+      line-height: 1.16;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      hyphens: auto;
     }
-    .kop-line-1 { font-size: 10.5pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1pt; white-space: nowrap; }
-    .kop-line-2 { font-size: 10.8pt; font-weight: bold; text-transform: uppercase; margin-top: 1pt; white-space: nowrap; }
-    .kop-line-3 { font-size: 14.5pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.6pt; margin: 1.5pt 0; }
-    .kop-line-4 { font-size: 9.5pt; font-weight: bold; text-transform: uppercase; }
-    .kop-line-5 { font-size: 8pt; font-style: italic; margin-top: 1.5pt; white-space: nowrap; }
+    .kop-line-1 { font-size: 9.5pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.15pt; line-height: 1.15; }
+    .kop-line-2 { font-size: 10pt; font-weight: bold; text-transform: uppercase; margin-top: 1pt; line-height: 1.15; }
+    .kop-line-3 { font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.25pt; line-height: 1.15; margin: 1.5pt 0; }
+    .kop-line-4 { font-size: 8.5pt; font-weight: bold; text-transform: uppercase; line-height: 1.2; }
+    .kop-line-5 { font-size: 7.5pt; font-style: italic; margin-top: 2pt; line-height: 1.2; overflow-wrap: anywhere; }
 
     /* Kaidah Penulisan & Indentasi Surat Resmi */
     .sheet-body, .rich-editor-area {
@@ -1045,14 +1056,14 @@
                 </select>
               </div>
               <div class="form-group">
-                <label>Penempatan &amp; Ukuran Logo Kop (<span id="ed-logo-size-label">28</span> mm)</label>
+                <label>Penempatan &amp; Ukuran Logo Kop (<span id="ed-logo-size-label">34</span> mm)</label>
                 <div style="display:flex;gap:0.4rem;align-items:center;">
                   <select id="ed-logo-pos" style="flex:1;">
                     <option value="left">Logo di Sisi Kiri</option>
                     <option value="center">Logo di Atas Tengah</option>
                     <option value="none">Sembunyikan Logo</option>
                   </select>
-                  <input type="range" id="ed-logo-size" min="15" max="45" step="1" value="28" title="Geser untuk mengatur ukuran logo kop (15mm - 45mm)" style="width:95px;padding:0;cursor:pointer;">
+                  <input type="range" id="ed-logo-size" min="20" max="50" step="1" value="34" title="Geser untuk mengatur ukuran logo kop (20mm - 50mm)" style="width:95px;padding:0;cursor:pointer;">
                 </div>
               </div>
               <div class="form-group">
@@ -1455,8 +1466,8 @@
               </div>
               <div class="form-group">
                 <label>Ukuran Default Logo Kop (mm)</label>
-                <input type="number" id="id-logo-size" min="15" max="45" step="1" value="28">
-                <small style="color:var(--slate-600);">Rentang 15–45 mm (Standar proporsional: 28 mm)</small>
+                <input type="number" id="id-logo-size" min="20" max="50" step="1" value="34">
+                <small style="color:var(--slate-600);">Rentang 20–50 mm (Standar proporsional: 34 mm)</small>
               </div>
               <div class="form-group">
                 <label>Pratinjau Logo Saat Ini</label>
@@ -1695,7 +1706,7 @@
       "alamat_madrasah": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran",
       "desa": "Talang Pangeran",
       "kecamatan": "Teluk Gelam",
-      "kabupaten": "Ogan Komering Ilir (OKI)",
+      "kabupaten": "OKI (OKI)",
       "kontak": "0853 822 79767, 0852 7978 5235",
       "pejabat": {
         "mudir": "Yuharman, S.Pd.",
@@ -1789,7 +1800,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -1949,7 +1960,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -2051,7 +2062,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "nomor": "{{nomor_surat}}",
         "lampiran": "{{lampiran}}",
         "perihal": "Undangan Pertemuan Wali Santri",
@@ -2115,7 +2126,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -2275,7 +2286,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -2359,7 +2370,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "nomor": "{{nomor_surat}}",
         "lampiran": "-",
         "perihal": "Pemberitahuan Libur Madrasah",
@@ -2423,7 +2434,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -2513,7 +2524,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "nomor": "{{nomor_surat}}",
         "lampiran": "{{lampiran}}",
         "perihal": "Pemberitahuan Kegiatan {{nama_kegiatan}}",
@@ -2583,7 +2594,7 @@
           "name": "kabupaten",
           "description": "Kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -2667,7 +2678,7 @@
         "signature": "Ketua Penyelenggara / Yayasan"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN MUDIR / KEPALA MADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA)\n{{nama_madrasah}}\nMASA BAKTI {{masa_bakti}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "{{jabatan_pimpinan_penyelenggara}} {{nama_penyelenggara}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa dalam rangka menjamin kelancaran penyelenggaraan pendidikan, pengelolaan administrasi, dan pembinaan mutu pembelajaran pada {{nama_madrasah}}, dipandang perlu menetapkan Mudir / Kepala Madrasah;\n              b. Bahwa saudara yang namanya tercantum dalam Surat Keputusan ini dipandang cakap, berakhlak mulia, dan memenuhi syarat untuk diangkat sebagai Mudir / Kepala {{nama_madrasah}}.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan;\n              3. Peraturan Menteri Agama Republik Indonesia Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              4. Anggaran Dasar dan Peraturan Internal {{nama_penyelenggara}}.\n\nMemperhatikan : Hasil musyawarah pengurus {{nama_penyelenggara}} bersama tokoh masyarakat Desa {{desa}} pada tanggal {{tanggal_musyawarah}}.",
@@ -2727,7 +2738,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -2821,7 +2832,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN GURU DAN TENAGA PENDIDIK\nTAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa demi kelancaran pelaksanaan kegiatan belajar mengajar dan pembinaan akhlak santri di {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}, dipandang perlu menetapkan Guru dan Tenaga Pendidik;\n              b. Bahwa saudara yang namanya tercantum dalam keputusan ini dinilai cakap, berkompeten, dan memenuhi syarat untuk diangkat sebagai Guru/Tenaga Pendidik.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan;\n              3. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              4. Hasil Rapat Dewan Pengurus dan Mudir {{nama_madrasah}}.",
@@ -2881,7 +2892,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -2958,7 +2969,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPEMBAGIAN TUGAS MENGAJAR GURU\nSEMESTER {{semester}} TAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa dalam rangka memperlancar pelaksanaan proses kegiatan belajar mengajar pada Semester {{semester}} Tahun Ajaran {{tahun_ajaran}} di {{nama_madrasah}}, perlu ditetapkan pembagian tugas mengajar bagi dewan guru;\n              b. Bahwa pembagian tugas mengajar sebagaimana tercantum dalam keputusan ini telah disesuaikan dengan kompetensi dan kebutuhan pembelajaran santri.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Kalender Pendidikan {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}.\n\nMemperhatikan : Hasil Rapat Dewan Guru {{nama_madrasah}} tanggal {{tanggal_rapat}}.",
@@ -3018,7 +3029,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -3099,7 +3110,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN OPERATOR MADRASAH\nTAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa untuk tertibnya pengelolaan data kelembagaan, pendidik, tenaga kependidikan, serta data santri pada sistem pendataan Kementerian Agama maupun sistem informasi internal {{nama_madrasah}}, dipandang perlu menetapkan Operator Madrasah;\n              b. Bahwa saudara yang namanya tercantum dalam Surat Keputusan ini dipandang cakap, teliti, dan mampu menjalankan tugas sebagai Operator Madrasah.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Ketentuan pengelolaan sistem pendataan pendidikan keagamaan Islam Kementerian Agama.",
@@ -3159,7 +3170,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -3234,7 +3245,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN BENDAHARA MADRASAH\nTAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa untuk mewujudkan tertib administrasi, transparansi, dan akuntabilitas pengelolaan keuangan pada {{nama_madrasah}}, dipandang perlu menetapkan Bendahara Madrasah;\n              b. Bahwa saudara yang namanya tercantum dalam Surat Keputusan ini dipandang amanah, jujur, teliti, dan memenuhi syarat untuk diangkat sebagai Bendahara Madrasah.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Anggaran Dasar dan Ketentuan Pengelolaan Keuangan {{nama_madrasah}}.",
@@ -3294,7 +3305,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -3357,7 +3368,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN WALI KELAS\nTAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa guna meningkatkan efektivitas pengelolaan kelas, ketertiban administrasi akademik, dan pembinaan karakter santri pada {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}, dipandang perlu menetapkan Wali Kelas;\n              b. Bahwa nama-nama guru yang tercantum dalam keputusan ini dipandang mampu dan memenuhi syarat untuk melaksanakan tugas sebagai Wali Kelas.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Hasil Rapat Dewan Guru {{nama_madrasah}}.",
@@ -3417,7 +3428,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -3486,7 +3497,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN GURU PIKET HARIAN\nSEMESTER {{semester}} TAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa demi menjaga ketertiban, keamanan, kedisiplinan santri, serta kelancaran kegiatan belajar mengajar setiap hari di {{nama_madrasah}}, dipandang perlu menetapkan Guru Piket Harian;\n              b. Bahwa nama-nama guru yang tercantum dalam keputusan ini dipandang mampu melaksanakan tugas piket dengan penuh tanggung jawab.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Tata Tertib {{nama_madrasah}}.",
@@ -3547,7 +3558,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -3625,7 +3636,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPEMBENTUKAN PANITIA PELAKSANA\n{{nama_kegiatan}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa untuk menjamin kelancaran, ketertiban, dan kesuksesan pelaksanaan {{nama_kegiatan}} di {{nama_madrasah}}, dipandang perlu membentuk Panitia Pelaksana;\n              b. Bahwa nama-nama yang tercantum dalam Surat Keputusan ini dipandang cakap dan mampu melaksanakan tugas kepanitiaan dengan penuh tanggung jawab.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Program Kerja {{nama_madrasah}}.\n\nMemperhatikan : Hasil Musyawarah Dewan Guru dan Pengurus {{nama_madrasah}} tanggal {{tanggal_rapat}}.",
@@ -3685,7 +3696,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -3762,7 +3773,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN KELULUSAN SANTRI\nTAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa santri tingkat akhir {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}} telah menyelesaikan seluruh program pembelajaran dan mengikuti rangkaian Ujian Akhir Madrasah;\n              b. Bahwa berdasarkan hasil penilaian akademik, praktik ibadah, dan akhlak mulia, perlu ditetapkan kelulusan santri dalam suatu Surat Keputusan Mudir.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan;\n              3. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              4. Kriteria Kelulusan Santri {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}.\n\nMemperhatikan : Keputusan Rapat Pleno Dewan Guru {{nama_madrasah}} pada tanggal {{tanggal_rapat_kelulusan}}.",
@@ -3823,7 +3834,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -3923,7 +3934,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_surat": "SURAT KETERANGAN AKTIF BELAJAR\nNomor: {{nomor_surat}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "isi": "Yang bertanda tangan di bawah ini:\nNama                    : {{nama_kepala_madrasah}}\nJabatan                 : {{jabatan_penandatangan}}\nAlamat Madrasah         : {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}\n\nDengan ini menerangkan dengan sesungguhnya bahwa:\nNama Santri             : {{nama_santri}}\nTempat, Tanggal Lahir   : {{tempat_tanggal_lahir}}\nJenis Kelamin           : {{jenis_kelamin}}\nNomor Induk Santri      : {{nomor_induk_santri}}\nKelas                   : {{kelas}}\nNama Orang Tua / Wali   : {{nama_wali_santri}}\nAlamat                  : {{alamat_santri}}\n\nAdalah benar merupakan santri yang terdaftar dan aktif mengikuti kegiatan belajar mengajar pada {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}. Surat keterangan ini diberikan kepada yang bersangkutan untuk {{keperluan_surat}}.",
@@ -3982,7 +3993,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -4082,7 +4093,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_surat": "SURAT KETERANGAN LULUS\nNomor: {{nomor_surat}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "isi": "Yang bertanda tangan di bawah ini, Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}, menerangkan dengan sesungguhnya bahwa:\n\nNama Santri             : {{nama_santri}}\nTempat, Tanggal Lahir   : {{tempat_tanggal_lahir}}\nJenis Kelamin           : {{jenis_kelamin}}\nNomor Induk Santri      : {{nomor_induk_santri}}\nNama Orang Tua / Wali   : {{nama_wali_santri}}\n\nBerdasarkan hasil Ujian Akhir Madrasah dan Keputusan Mudir {{nama_madrasah}} Nomor: {{nomor_sk_kelulusan}} tanggal {{tanggal_sk_kelulusan}} tentang Penetapan Kelulusan Santri Tahun Ajaran {{tahun_ajaran}}, nama tersebut di atas dinyatakan:\n\nL U L U S\n(Predikat: {{predikat_kelulusan}})\n\nSurat Keterangan Lulus ini berlaku sebagai pengganti sementara sampai dengan diterbitkannya Syahadah / Ijazah asli MDTA.",
@@ -4142,7 +4153,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -4236,7 +4247,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_surat": "SURAT KETERANGAN PERNAH BELAJAR\nNomor: {{nomor_surat}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "isi": "Yang bertanda tangan di bawah ini, Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}, menerangkan dengan sesungguhnya bahwa:\n\nNama                    : {{nama_santri}}\nTempat, Tanggal Lahir   : {{tempat_tanggal_lahir}}\nJenis Kelamin           : {{jenis_kelamin}}\nNomor Induk Santri      : {{nomor_induk_santri}}\nNama Orang Tua / Wali   : {{nama_wali_santri}}\n\nBerdasarkan catatan buku induk santri kami, nama tersebut di atas benar pernah terdaftar dan mengikuti pendidikan agama Islam pada {{nama_madrasah}} sampai dengan tingkat {{kelas_terakhir}} pada {{periode_belajar}}, dan telah mengundurkan diri/berhenti dikarenakan {{alasan_berhenti_pindah}}.",
@@ -4295,7 +4306,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -4389,7 +4400,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_surat": "SURAT KETERANGAN BERKELAKUAN BAIK\nNomor: {{nomor_surat}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "isi": "Yang bertanda tangan di bawah ini, Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}, menerangkan dengan sesungguhnya bahwa:\n\nNama Santri             : {{nama_santri}}\nTempat, Tanggal Lahir   : {{tempat_tanggal_lahir}}\nJenis Kelamin           : {{jenis_kelamin}}\nNomor Induk Santri      : {{nomor_induk_santri}}\nKelas / Tahun Ajaran    : {{kelas}} / {{tahun_ajaran}}\nNama Orang Tua / Wali   : {{nama_wali_santri}}\n\nSepanjang pengamatan dan catatan pembinaan dewan guru {{nama_madrasah}}, santri tersebut di atas benar-benar BERKELAKUAN BAIK, berakhlak mulia, rajin beribadah, menghormati guru serta sesama teman, dan tidak pernah terlibat dalam pelanggaran tata tertib maupun perbuatan tercela.\n\nSurat keterangan ini diberikan kepada yang bersangkutan untuk {{keperluan_surat}}.",
@@ -4449,7 +4460,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -4537,7 +4548,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_surat": "SURAT REKOMENDASI\nNomor: {{nomor_surat}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "isi": "Yang bertanda tangan di bawah ini:\nNama                    : {{nama_kepala_madrasah}}\nJabatan                 : {{jabatan_penandatangan}}\nInstansi                : {{nama_madrasah}}\n\nDengan ini memberikan rekomendasi kepada santri kami:\nNama Santri             : {{nama_santri}}\nTempat, Tanggal Lahir   : {{tempat_tanggal_lahir}}\nKelas                   : {{kelas}}\nNama Orang Tua / Wali   : {{nama_wali_santri}}\n\nUntuk {{tujuan_rekomendasi}} pada {{instansi_tujuan}}. Berdasarkan penilaian dan pembinaan kami di {{nama_madrasah}}, santri tersebut layak dan memenuhi syarat untuk direkomendasikan karena {{keunggulan_santri}}.\n\nBesar harapan kami agar pihak terkait berkenan menerima dan memberikan kesempatan terbaik bagi santri kami.",
@@ -4597,7 +4608,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -4645,7 +4656,7 @@
           "name": "penyelenggara_pelatihan",
           "description": "Instansi penyelenggara pelatihan",
           "data_type": "string",
-          "example": "Kementerian Agama Kabupaten Ogan Komering Ilir"
+          "example": "Kementerian Agama Kabupaten OKI"
         },
         {
           "name": "hari_kegiatan",
@@ -4698,7 +4709,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_surat": "SURAT TUGAS\nNomor: {{nomor_surat}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "isi": "Berdasarkan {{dasar_surat_undangan}}, dengan ini Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}} menugaskan kepada:\n\nNama            : {{nama_guru}}\nJabatan         : {{jabatan_guru}}\nUnit Kerja      : {{nama_madrasah}}\n\nUntuk mengikuti kegiatan {{nama_pelatihan}} yang diselenggarakan oleh {{penyelenggara_pelatihan}}, yang akan dilaksanakan pada:\n\nHari / Tanggal  : {{hari_kegiatan}}, {{tanggal_kegiatan}}\nWaktu           : {{waktu_kegiatan}}\nTempat          : {{tempat_kegiatan}}\n\nDemikian Surat Tugas ini diberikan untuk dilaksanakan dengan penuh tanggung jawab, dan setelah selesai mengikuti kegiatan agar menyampaikan laporan hasil pelatihan kepada Mudir {{nama_madrasah}}.",
@@ -4758,7 +4769,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -4852,7 +4863,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_surat": "SURAT TUGAS\nNomor: {{nomor_surat}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "isi": "Yang bertanda tangan di bawah ini, Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}, memberikan tugas kepada:\n\nNama            : {{nama_guru}}\nJabatan         : {{jabatan_guru}}\nInstansi        : {{nama_madrasah}}\n\nUntuk melaksanakan tugas mengikuti kegiatan {{nama_kegiatan}} ({{keterangan_tambahan}}), yang dilaksanakan pada:\n\nHari / Tanggal  : {{hari_kegiatan}}, {{tanggal_kegiatan}}\nWaktu           : {{waktu_kegiatan}}\nTempat          : {{tempat_kegiatan}}\n\nDemikian Surat Tugas ini dibuat agar dapat dilaksanakan dengan sebaik-baiknya dan penuh rasa tanggung jawab.",
@@ -4911,7 +4922,7 @@
           "name": "kabupaten",
           "description": "Nama kabupaten lokasi madrasah",
           "data_type": "string",
-          "example": "Ogan Komering Ilir"
+          "example": "OKI"
         },
         {
           "name": "nomor_surat",
@@ -5007,7 +5018,7 @@
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
       },
       "template_content": {
-        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
+        "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "nomor": "{{nomor_surat}}",
         "lampiran": "-",
         "perihal": "Pemberitahuan Administrasi Pembayaran Santri",
@@ -5802,7 +5813,7 @@
       const mount = document.getElementById('print-mount');
       const pad = customPadding || '15mm 20mm 18mm 20mm';
       const lh = customLineHeight || '1.5';
-      const defaultLogoSz = (state.identitas && state.identitas.logo_size_mm) ? state.identitas.logo_size_mm : 28;
+      const defaultLogoSz = (state.identitas && state.identitas.logo_size_mm) ? state.identitas.logo_size_mm : 34;
       const logoSz = (customLogoSize || defaultLogoSz) + 'mm';
       const mode = typeof paperModeOrBool === 'boolean'
         ? (paperModeOrBool ? 'landscape' : 'portrait')
@@ -5845,13 +5856,13 @@
 
   function getDefaultIdentitas() {
     return {
-      kementerian: 'KEMENTERIAN AGAMA KABUPATEN OGAN KOMERING ILIR',
+      kementerian: 'KEMENTERIAN AGAMA KABUPATEN OKI',
       nama_madrasah: 'MADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN',
       yayasan: 'Pengurus Masjid / Yayasan Darul Muttaqien',
       alamat: 'Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran Kode Pos 30673',
       desa: 'Talang Pangeran',
       kecamatan: 'Teluk Gelam',
-      kabupaten: 'Ogan Komering Ilir',
+      kabupaten: 'OKI',
       provinsi: 'Sumatera Selatan',
       kodepos: '30673',
       telepon: '0853 822 79767',
@@ -5862,7 +5873,7 @@
       jabatan: 'Mudir MDTA Darul Muttaqien',
       wali_kelas_a: 'Ustadz Ahmad Roihan Azhari',
       wali_kelas_b: 'Ustadz Ramdani, S.Pd.I.',
-      logo_size_mm: 28,
+      logo_size_mm: 34,
       logo_data_url: DEFAULT_LOGO_DATA_URL
     };
   }
@@ -5900,13 +5911,13 @@
   function buildKopHTML(styleClass, logoPos, logoSizeMm) {
     if (styleClass === 'none') return '';
     const id = state.identitas;
-    const sz = Number(logoSizeMm) || Number(id.logo_size_mm) || 28;
+    const sz = Number(logoSizeMm) || Number(id.logo_size_mm) || 34;
     const hasLogo = (logoPos !== 'none' && id.logo_data_url);
     const logoImg = hasLogo
       ? '<img src="' + id.logo_data_url + '" class="kop-logo" style="--kop-logo-size:' + sz + 'mm;" alt="Logo">'
       : '';
     const rightSpacer = (hasLogo && logoPos === 'left')
-      ? '<div class="kop-spacer" style="width:' + Math.round(sz * 0.35) + 'mm;" aria-hidden="true"></div>'
+      ? '<div class="kop-spacer" aria-hidden="true"></div>'
       : '';
     const centerClass = logoPos === 'center' ? ' kop-center' : '';
     const webPart = id.website ? ' &bull; Web: ' + id.website : '';
@@ -6103,7 +6114,7 @@
     const margin = document.getElementById('ed-page-margin').value;
     const kopStyle = document.getElementById('ed-kop-style').value;
     const logoPos = document.getElementById('ed-logo-pos').value;
-    const logoSize = Number(document.getElementById('ed-logo-size').value) || (state.identitas && state.identitas.logo_size_mm) || 28;
+    const logoSize = Number(document.getElementById('ed-logo-size').value) || (state.identitas && state.identitas.logo_size_mm) || 34;
     const lineHeight = document.getElementById('ed-line-height').value;
     const footerMode = document.getElementById('ed-footer-mode').value;
 
@@ -6579,7 +6590,7 @@
     document.getElementById('id-wali-a').value = id.wali_kelas_a || '';
     document.getElementById('id-wali-b').value = id.wali_kelas_b || '';
     const logoSzEl = document.getElementById('id-logo-size');
-    if (logoSzEl) logoSzEl.value = id.logo_size_mm || 28;
+    if (logoSzEl) logoSzEl.value = id.logo_size_mm || 34;
     document.getElementById('id-logo-preview').src = id.logo_data_url || DEFAULT_LOGO_DATA_URL;
   }
 
@@ -6742,7 +6753,7 @@
           document.getElementById('ed-page-margin').value = doc.layout_config.margin || '15mm 20mm 18mm 20mm';
           document.getElementById('ed-kop-style').value = doc.layout_config.kopStyle || 'border-thick-thin';
           document.getElementById('ed-logo-pos').value = doc.layout_config.logoPos || 'left';
-          document.getElementById('ed-logo-size').value = doc.layout_config.logoSize || (state.identitas && state.identitas.logo_size_mm) || 25;
+          document.getElementById('ed-logo-size').value = doc.layout_config.logoSize || (state.identitas && state.identitas.logo_size_mm) || 34;
           document.getElementById('ed-line-height').value = doc.layout_config.lineHeight || '1.5';
           document.getElementById('ed-footer-mode').value = doc.layout_config.footerMode || 'none';
         }
@@ -7300,7 +7311,7 @@
         jabatan: document.getElementById('id-jabatan').value.trim(),
         wali_kelas_a: document.getElementById('id-wali-a').value.trim(),
         wali_kelas_b: document.getElementById('id-wali-b').value.trim(),
-        logo_size_mm: Math.min(45, Math.max(15, Number(document.getElementById('id-logo-size').value) || 28)),
+        logo_size_mm: Math.min(50, Math.max(20, Number(document.getElementById('id-logo-size').value) || 34)),
         logo_data_url: document.getElementById('id-logo-preview').src
       };
       document.getElementById('ed-logo-size').value = state.identitas.logo_size_mm;
