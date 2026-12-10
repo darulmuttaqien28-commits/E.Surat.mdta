@@ -1,0 +1,68 @@
+{
+  "app_name": "E_Surat_MDTA",
+  "version": "1.0.0",
+  "mode": "local_first",
+  "template_source_file": "Database_Template_Surat_MDTA.html",
+  "endpoints": [
+    {
+      "id": "ep_template_db",
+      "name": "Database Template Surat (HTML/JSON)",
+      "url": "./Database_Template_Surat_MDTA.html",
+      "active": true,
+      "method": "GET",
+      "status": "Belum Diuji",
+      "last_checked": null,
+      "notes": "File sumber 22 template surat MDTA terpisah."
+    },
+    {
+      "id": "ep_ai_api",
+      "name": "API Asisten AI Persuratan (Via Backend Proxy)",
+      "url": "",
+      "active": false,
+      "method": "POST",
+      "status": "Nonaktif",
+      "last_checked": null,
+      "notes": "Gunakan backend perantara agar API Key tidak terekspos di sisi klien."
+    },
+    {
+      "id": "ep_storage_api",
+      "name": "API Penyimpanan Server (Dokumen & Lampiran)",
+      "url": "",
+      "active": false,
+      "method": "POST",
+      "status": "Nonaktif",
+      "last_checked": null,
+      "notes": "Opsional jika beralih dari IndexedDB lokal ke server terpusat."
+    },
+    {
+      "id": "ep_backup_api",
+      "name": "API Backup Cloud / Server",
+      "url": "",
+      "active": false,
+      "method": "POST",
+      "status": "Nonaktif",
+      "last_checked": null,
+      "notes": "Endpoint pencadangan otomatis JSON arsip."
+    },
+    {
+      "id": "ep_sync_api",
+      "name": "API Sinkronisasi & Penguncian Nomor Urut",
+      "url": "",
+      "active": false,
+      "method": "POST",
+      "status": "Nonaktif",
+      "last_checked": null,
+      "notes": "Diperlukan jika multi-operator berjalan bersamaan agar nomor surat terkunci secara atomik."
+    },
+    {
+      "id": "ep_auth_api",
+      "name": "API Autentikasi Multiuser",
+      "url": "",
+      "active": false,
+      "method": "POST",
+      "status": "Nonaktif",
+      "last_checked": null,
+      "notes": "Autentikasi sesi server jika mode multiuser diaktifkan."
+    }
+  ]
+}
