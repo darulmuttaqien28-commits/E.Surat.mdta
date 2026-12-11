@@ -659,6 +659,81 @@
       justify-content: space-between;
     }
 
+/* Styling Halaman Lampiran SK Otomatis */
+    .surat-lampiran-page {
+      page-break-before: always;
+      border-top: 1px dashed #999;
+      margin-top: 22pt;
+      padding-top: 14pt;
+    }
+    .surat-lampiran-header {
+      margin-left: 42%;
+      font-size: 11.5pt;
+      line-height: 1.35;
+      margin-bottom: 14pt;
+    }
+    .surat-lampiran-header table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .surat-lampiran-header td {
+      vertical-align: top;
+      padding: 1pt 0;
+    }
+    .surat-lampiran-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 12pt;
+      text-transform: uppercase;
+      margin-bottom: 10pt;
+    }
+    .surat-lampiran-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.35;
+      margin-bottom: 12pt;
+    }
+    .surat-lampiran-table th,
+    .surat-lampiran-table td {
+      border: 1px solid #000;
+      padding: 5pt 6pt;
+      vertical-align: top;
+    }
+    .surat-lampiran-table th {
+      background-color: #f3f4f6;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Styling Stempel / Cap Resmi Madrasah pada Blok TTD */
+    .surat-ttd-box {
+      position: relative;
+    }
+    .surat-stamp-img {
+      position: absolute;
+      left: -26mm;
+      bottom: 2mm;
+      width: 34mm;
+      height: 34mm;
+      object-fit: contain;
+      opacity: 0.88;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      transform: rotate(-6deg);
+      z-index: 2;
+    }
+    .a4-sheet.hide-stamp .surat-stamp-img {
+      display: none !important;
+    }
+    @media print {
+      .surat-lampiran-page {
+        border-top: none !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+    }
+
     /* Alert & Toast */
     .alert-box {
       padding: 0.75rem 1rem;
@@ -1003,6 +1078,13 @@
             <div class="form-group">
               <label>Catatan Internal</label>
               <input type="text" id="ed-catatan" placeholder="Opsional">
+            </div>
+            <div class="form-group">
+              <label>Stempel / Cap Madrasah</label>
+              <select id="ed-stamp-mode">
+                <option value="show">Tampilkan Stempel Resmi</option>
+                <option value="hide">Sembunyikan Stempel (TTD Basah)</option>
+              </select>
             </div>
           </div>
 
@@ -1472,6 +1554,15 @@
               <div class="form-group">
                 <label>Pratinjau Logo Saat Ini</label>
                 <img id="id-logo-preview" alt="Logo MDTA" style="height:56px;width:auto;max-width:140px;object-fit:contain;border:1px solid var(--slate-200);padding:4px;border-radius:4px;">
+              </div>
+              <div class="form-group">
+                <label>Unggah Stempel / Cap Baru (PNG/JPG)</label>
+                <input type="file" id="id-stamp-file" accept="image/*">
+                <small style="color:var(--slate-600);">Latar putih dibuat transparan secara otomatis.</small>
+              </div>
+              <div class="form-group">
+                <label>Pratinjau Stempel Saat Ini</label>
+                <img id="id-stamp-preview" alt="Stempel MDTA" style="height:56px;width:56px;object-fit:contain;border:1px solid var(--slate-200);padding:4px;border-radius:4px;">
               </div>
             </div>
             <button type="submit" class="btn btn-primary">Simpan Identitas Madrasah</button>
@@ -2802,12 +2893,20 @@
         }
       ],
       "optional_variables": [
+    {
+    "name": "daftar_guru_lampiran",
+    "description": "Keterangan jika nama-nama dimuat dalam lampiran SK kolektif",
+    "data_type": "string",
+    "example": "Sebagaimana tercantum dalam diktum/lampiran keputusan ini",
+    "required_variables": [
         {
-          "name": "daftar_guru_lampiran",
-          "description": "Keterangan jika nama-nama dimuat dalam lampiran SK kolektif",
-          "data_type": "string",
-          "example": "Sebagaimana tercantum dalam diktum/lampiran keputusan ini"
+            "name": "rincian_pembagian_tugas",
+            "description": "Daftar rincian untuk lampiran SK (satu baris per item)",
+            "data_type": "string",
+            "example": "1. Nama / Jabatan : Keterangan"
         }
+    ]
+}
       ],
       "document_structure": {
         "header": "Kop Surat Resmi MDTA Darul Muttaqien",
@@ -2850,143 +2949,156 @@
       "ai_instructions": "Pastikan penanda tangan adalah Yuharman, S.Pd. selaku Mudir MDTA Darul Muttaqien.",
       "version": "1.0.0"
     },
-    {
-      "template_id": "TPL-008",
-      "template_code": "SK-PEMBAGIAN-TUGAS",
-      "template_name": "SK Pembagian Tugas Mengajar Guru",
-      "category_id": "CAT-B",
-      "category_name": "SURAT KEPUTUSAN",
-      "document_type": "Surat Keputusan (SK)",
-      "description": "Surat Keputusan Mudir tentang pembagian beban kerja mengajar, mata pelajaran diniyah, dan jadwal tugas dewan guru dalam satu semester atau tahun ajaran.",
-      "purpose": "Menetapkan pembagian mata pelajaran dan beban jam mengajar setiap guru secara resmi.",
-      "applicable_conditions": [
+{
+    "template_id": "TPL-008",
+    "template_code": "SK-PEMBAGIAN-TUGAS",
+    "template_name": "SK Pembagian Tugas Mengajar Guru",
+    "category_id": "CAT-B",
+    "category_name": "SURAT KEPUTUSAN",
+    "document_type": "Surat Keputusan (SK)",
+    "description": "Surat Keputusan Mudir tentang pembagian beban kerja mengajar, mata pelajaran diniyah, dan jadwal tugas dewan guru dalam satu semester atau tahun ajaran.",
+    "purpose": "Menetapkan pembagian mata pelajaran dan beban jam mengajar setiap guru secara resmi.",
+    "applicable_conditions": [
         "Awal tahun ajaran baru",
         "Awal semester ganjil atau semester genap"
-      ],
-      "required_variables": [
+    ],
+    "required_variables": [
         {
-          "name": "nama_madrasah",
-          "description": "Nama lengkap madrasah",
-          "data_type": "string",
-          "example": "MDTA Darul Muttaqien"
+            "name": "nama_madrasah",
+            "description": "Nama lengkap madrasah",
+            "data_type": "string",
+            "example": "MDTA Darul Muttaqien"
         },
         {
-          "name": "alamat_madrasah",
-          "description": "Alamat jalan dan dusun madrasah",
-          "data_type": "string",
-          "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
+            "name": "alamat_madrasah",
+            "description": "Alamat jalan dan dusun madrasah",
+            "data_type": "string",
+            "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
         },
         {
-          "name": "desa",
-          "description": "Nama desa lokasi madrasah",
-          "data_type": "string",
-          "example": "Talang Pangeran"
+            "name": "desa",
+            "description": "Nama desa lokasi madrasah",
+            "data_type": "string",
+            "example": "Talang Pangeran"
         },
         {
-          "name": "kecamatan",
-          "description": "Nama kecamatan lokasi madrasah",
-          "data_type": "string",
-          "example": "Teluk Gelam"
+            "name": "kecamatan",
+            "description": "Nama kecamatan lokasi madrasah",
+            "data_type": "string",
+            "example": "Teluk Gelam"
         },
         {
-          "name": "kabupaten",
-          "description": "Nama kabupaten lokasi madrasah",
-          "data_type": "string",
-          "example": "OKI"
+            "name": "kabupaten",
+            "description": "Nama kabupaten lokasi madrasah",
+            "data_type": "string",
+            "example": "OKI"
         },
         {
-          "name": "nomor_surat",
-          "description": "Nomor agenda surat keluar resmi",
-          "data_type": "string",
-          "example": "001/UND/DM/XII/2026"
+            "name": "nomor_surat",
+            "description": "Nomor agenda surat keluar resmi",
+            "data_type": "string",
+            "example": "001/UND/DM/XII/2026"
         },
         {
-          "name": "tanggal_surat",
-          "description": "Tanggal penerbitan surat",
-          "data_type": "date_string",
-          "example": "10 Desember 2026"
+            "name": "tanggal_surat",
+            "description": "Tanggal penerbitan surat",
+            "data_type": "date_string",
+            "example": "10 Desember 2026"
         },
         {
-          "name": "nama_kepala_madrasah",
-          "description": "Nama lengkap Mudir / Kepala Madrasah",
-          "data_type": "string",
-          "example": "Yuharman, S.Pd."
+            "name": "nama_kepala_madrasah",
+            "description": "Nama lengkap Mudir / Kepala Madrasah",
+            "data_type": "string",
+            "example": "Yuharman, S.Pd."
         },
         {
-          "name": "jabatan_penandatangan",
-          "description": "Jabatan penandatangan surat",
-          "data_type": "string",
-          "example": "Mudir MDTA Darul Muttaqien"
+            "name": "jabatan_penandatangan",
+            "description": "Jabatan penandatangan surat",
+            "data_type": "string",
+            "example": "Mudir MDTA Darul Muttaqien"
         },
         {
-          "name": "tahun_ajaran",
-          "description": "Tahun ajaran berjalan",
-          "data_type": "string",
-          "example": "2026/2027"
+            "name": "tahun_ajaran",
+            "description": "Tahun ajaran berjalan",
+            "data_type": "string",
+            "example": "2026/2027"
         },
         {
-          "name": "semester",
-          "description": "Semester berjalan (Ganjil/Genap)",
-          "data_type": "string",
-          "example": "Genap"
+            "name": "semester",
+            "description": "Semester berjalan (Ganjil/Genap)",
+            "data_type": "string",
+            "example": "Genap"
         },
         {
-          "name": "rincian_pembagian_tugas",
-          "description": "Daftar nama guru, mata pelajaran, kelas, dan jumlah jam mengajar",
-          "data_type": "string",
-          "example": "1. Ustadz Ahmad Roihan Azhari (Wali Kelas A - Al-Qur'an Hadits, Akidah Akhlak, Fiqih)\n2. Ustadz Ramdani, S.Pd.I. (Wali Kelas B - SKI, Bahasa Arab, Praktik Ibadah)"
+            "name": "rincian_pembagian_tugas",
+            "description": "Daftar nama guru, mata pelajaran, kelas, dan jumlah jam mengajar",
+            "data_type": "string",
+            "example": "1. Ustadz Ahmad Roihan Azhari (Wali Kelas A - Al-Qur'an Hadits, Akidah Akhlak, Fiqih)\n2. Ustadz Ramdani, S.Pd.I. (Wali Kelas B - SKI, Bahasa Arab, Praktik Ibadah)"
         }
-      ],
-      "optional_variables": [
+    ],
+    "optional_variables": [
         {
-          "name": "tanggal_rapat",
-          "description": "Tanggal rapat dewan guru sebagai dasar pembagian tugas",
-          "data_type": "date_string",
-          "example": "24 Desember 2026"
+            "name": "tanggal_rapat",
+            "description": "Tanggal rapat dewan guru sebagai dasar pembagian tugas",
+            "data_type": "date_string",
+            "example": "24 Desember 2026"
         }
-      ],
-      "document_structure": {
+    ],
+    "document_structure": {
         "header": "Kop Surat Resmi MDTA Darul Muttaqien",
         "title": [
-          "SURAT KEPUTUSAN MUDIR",
-          "Nomor SK",
-          "Tentang Pembagian Tugas Mengajar Guru"
+            "SURAT KEPUTUSAN MUDIR",
+            "Nomor SK",
+            "Tentang Pembagian Tugas Mengajar Guru"
         ],
         "opening": "Salam, puji syukur, dan sholawat",
         "konsiderans": [
-          "Menimbang",
-          "Mengingat",
-          "Memperhatikan"
+            "Menimbang",
+            "Mengingat",
+            "Memperhatikan"
         ],
         "diktum": [
-          "MEMUTUSKAN",
-          "Menetapkan",
-          "Kesatu",
-          "Kedua",
-          "Ketiga"
+            "MEMUTUSKAN",
+            "Menetapkan",
+            "Kesatu",
+            "Kedua",
+            "Ketiga"
         ],
         "closing": "Doa pendek, salam penutup, tempat/tanggal, dan tanda tangan Mudir",
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
-      },
-      "template_content": {
+    },
+    "template_content": {
         "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPEMBAGIAN TUGAS MENGAJAR GURU\nSEMESTER {{semester}} TAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa dalam rangka memperlancar pelaksanaan proses kegiatan belajar mengajar pada Semester {{semester}} Tahun Ajaran {{tahun_ajaran}} di {{nama_madrasah}}, perlu ditetapkan pembagian tugas mengajar bagi dewan guru;\n              b. Bahwa pembagian tugas mengajar sebagaimana tercantum dalam keputusan ini telah disesuaikan dengan kompetensi dan kebutuhan pembelajaran santri.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Kalender Pendidikan {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}.\n\nMemperhatikan : Hasil Rapat Dewan Guru {{nama_madrasah}} tanggal {{tanggal_rapat}}.",
-        "diktum": "MEMUTUSKAN\n\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PEMBAGIAN TUGAS MENGAJAR GURU SEMESTER {{semester}} TAHUN AJARAN {{tahun_ajaran}}.\n\nKesatu      : Pembagian tugas mengajar guru pada Semester {{semester}} Tahun Ajaran {{tahun_ajaran}} ditetapkan sebagai berikut:\n{{rincian_pembagian_tugas}}\n\nKedua       : Masing-masing guru wajib menyusun perangkat pembelajaran, mengisi jurnal mengajar, serta melaporkan perkembangan belajar santri secara berkala kepada Mudir.\n\nKetiga      : Keputusan ini berlaku sejak tanggal ditetapkan dan apabila terdapat kekeliruan di kemudian hari akan diadakan perbaikan sebagaimana mestinya.",
+        "diktum": "MEMUTUSKAN\\n\\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PEMBAGIAN TUGAS MENGAJAR GURU SEMESTER {{semester}} TAHUN AJARAN {{tahun_ajaran}}.\\n\\nKesatu      : Pembagian tugas mengajar guru pada Semester {{semester}} Tahun Ajaran {{tahun_ajaran}} ditetapkan sebagaimana tercantum dalam Lampiran Surat Keputusan ini.\\n\\nKedua       : Masing-masing guru wajib menyusun perangkat pembelajaran, mengisi jurnal mengajar, serta melaporkan perkembangan belajar santri secara berkala kepada Mudir.\\n\\nKetiga      : Keputusan ini berlaku sejak tanggal ditetapkan dan apabila terdapat kekeliruan di kemudian hari akan diadakan perbaikan sebagaimana mestinya.",
         "penutup": "Demikian Surat Keputusan ini ditetapkan untuk dilaksanakan dengan penuh tanggung jawab. Semoga Allah SWT senantiasa memberikan taufik, hidayah, dan kekuatan kepada kita dalam mengemban amanah pendidikan Islam. Aamiin.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.",
-        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}"
-      },
-      "signature_structure": {
+        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}",
+        "lampiran_sk": {
+            "judul_lampiran": "LAMPIRAN KEPUTUSAN MUDIR {{nama_madrasah}}",
+            "nomor": "{{nomor_surat}}",
+            "tanggal": "{{tanggal_surat}}",
+            "tentang": "Pembagian Tugas Mengajar Guru Semester {{semester}} Tahun Ajaran {{tahun_ajaran}}",
+            "subjudul_tabel": "DAFTAR PEMBAGIAN TUGAS MENGAJAR GURU",
+            "kolom_header": [
+                "No",
+                "Nama Guru / Jabatan",
+                "Mata Pelajaran & Kelas Diampu"
+            ],
+            "isi_daftar": "{{rincian_pembagian_tugas}}"
+        }
+    },
+    "signature_structure": {
         "mode": "single",
         "signer_role": "Mudir",
         "default_signer_name": "Yuharman, S.Pd.",
         "stamp_required": true
-      },
-      "usage_instructions": "Isi {{rincian_pembagian_tugas}} dengan daftar guru, mata pelajaran, dan kelas yang diampu.",
-      "ai_instructions": "Gunakan nama guru yang sudah tercatat (Ustadz Ahmad Roihan Azhari, Ustadz Ramdani, S.Pd.I.) jika sesuai konteks pengguna, atau gunakan placeholder jika belum dirinci.",
-      "version": "1.0.0"
     },
+    "usage_instructions": "Isi {{rincian_pembagian_tugas}} dengan daftar guru, mata pelajaran, dan kelas yang diampu.",
+    "ai_instructions": "Gunakan nama guru yang sudah tercatat (Ustadz Ahmad Roihan Azhari, Ustadz Ramdani, S.Pd.I.) jika sesuai konteks pengguna, atau gunakan placeholder jika belum dirinci.",
+    "version": "1.0.0"
+},
     {
       "template_id": "TPL-009",
       "template_code": "SK-OPERATOR",
@@ -3214,12 +3326,20 @@
           "data_type": "string",
           "example": "{{tempat_tanggal_lahir}}"
         },
+    {
+    "name": "pendidikan_terakhir",
+    "description": "Pendidikan terakhir bendahara",
+    "data_type": "string",
+    "example": "{{pendidikan_terakhir}}",
+    "required_variables": [
         {
-          "name": "pendidikan_terakhir",
-          "description": "Pendidikan terakhir bendahara",
-          "data_type": "string",
-          "example": "{{pendidikan_terakhir}}"
+            "name": "daftar_wali_kelas",
+            "description": "Daftar rincian untuk lampiran SK (satu baris per item)",
+            "data_type": "string",
+            "example": "1. Nama / Jabatan : Keterangan"
         }
+    ]
+}
       ],
       "optional_variables": [],
       "document_structure": {
@@ -3263,534 +3383,610 @@
       "ai_instructions": "Jangan mengisi nama bendahara secara fiktif jika tidak disebutkan pengguna.",
       "version": "1.0.0"
     },
-    {
-      "template_id": "TPL-011",
-      "template_code": "SK-WALI-KELAS",
-      "template_name": "SK Penetapan Wali Kelas",
-      "category_id": "CAT-B",
-      "category_name": "SURAT KEPUTUSAN",
-      "document_type": "Surat Keputusan (SK)",
-      "description": "Surat Keputusan Mudir tentang penunjukan dan penetapan Wali Kelas (Kelas A dan Kelas B) pada MDTA Darul Muttaqien.",
-      "purpose": "Memberikan mandat resmi kepada guru sebagai wali kelas untuk membina administrasi kelas, absensi, dan perkembangan santri.",
-      "applicable_conditions": [
+{
+    "template_id": "TPL-011",
+    "template_code": "SK-WALI-KELAS",
+    "template_name": "SK Penetapan Wali Kelas",
+    "category_id": "CAT-B",
+    "category_name": "SURAT KEPUTUSAN",
+    "document_type": "Surat Keputusan (SK)",
+    "description": "Surat Keputusan Mudir tentang penunjukan dan penetapan Wali Kelas (Kelas A dan Kelas B) pada MDTA Darul Muttaqien.",
+    "purpose": "Memberikan mandat resmi kepada guru sebagai wali kelas untuk membina administrasi kelas, absensi, dan perkembangan santri.",
+    "applicable_conditions": [
         "Penetapan wali kelas pada awal tahun ajaran baru",
         "Perubahan penugasan wali kelas A atau kelas B"
-      ],
-      "required_variables": [
+    ],
+    "required_variables": [
         {
-          "name": "nama_madrasah",
-          "description": "Nama lengkap madrasah",
-          "data_type": "string",
-          "example": "MDTA Darul Muttaqien"
+            "name": "nama_madrasah",
+            "description": "Nama lengkap madrasah",
+            "data_type": "string",
+            "example": "MDTA Darul Muttaqien"
         },
         {
-          "name": "alamat_madrasah",
-          "description": "Alamat jalan dan dusun madrasah",
-          "data_type": "string",
-          "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
+            "name": "alamat_madrasah",
+            "description": "Alamat jalan dan dusun madrasah",
+            "data_type": "string",
+            "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
         },
         {
-          "name": "desa",
-          "description": "Nama desa lokasi madrasah",
-          "data_type": "string",
-          "example": "Talang Pangeran"
+            "name": "desa",
+            "description": "Nama desa lokasi madrasah",
+            "data_type": "string",
+            "example": "Talang Pangeran"
         },
         {
-          "name": "kecamatan",
-          "description": "Nama kecamatan lokasi madrasah",
-          "data_type": "string",
-          "example": "Teluk Gelam"
+            "name": "kecamatan",
+            "description": "Nama kecamatan lokasi madrasah",
+            "data_type": "string",
+            "example": "Teluk Gelam"
         },
         {
-          "name": "kabupaten",
-          "description": "Nama kabupaten lokasi madrasah",
-          "data_type": "string",
-          "example": "OKI"
+            "name": "kabupaten",
+            "description": "Nama kabupaten lokasi madrasah",
+            "data_type": "string",
+            "example": "OKI"
         },
         {
-          "name": "nomor_surat",
-          "description": "Nomor agenda surat keluar resmi",
-          "data_type": "string",
-          "example": "001/UND/DM/XII/2026"
+            "name": "nomor_surat",
+            "description": "Nomor agenda surat keluar resmi",
+            "data_type": "string",
+            "example": "001/UND/DM/XII/2026"
         },
         {
-          "name": "tanggal_surat",
-          "description": "Tanggal penerbitan surat",
-          "data_type": "date_string",
-          "example": "10 Desember 2026"
+            "name": "tanggal_surat",
+            "description": "Tanggal penerbitan surat",
+            "data_type": "date_string",
+            "example": "10 Desember 2026"
         },
         {
-          "name": "nama_kepala_madrasah",
-          "description": "Nama lengkap Mudir / Kepala Madrasah",
-          "data_type": "string",
-          "example": "Yuharman, S.Pd."
+            "name": "nama_kepala_madrasah",
+            "description": "Nama lengkap Mudir / Kepala Madrasah",
+            "data_type": "string",
+            "example": "Yuharman, S.Pd."
         },
         {
-          "name": "jabatan_penandatangan",
-          "description": "Jabatan penandatangan surat",
-          "data_type": "string",
-          "example": "Mudir MDTA Darul Muttaqien"
+            "name": "jabatan_penandatangan",
+            "description": "Jabatan penandatangan surat",
+            "data_type": "string",
+            "example": "Mudir MDTA Darul Muttaqien"
         },
         {
-          "name": "tahun_ajaran",
-          "description": "Tahun ajaran berlakunya SK",
-          "data_type": "string",
-          "example": "2026/2027"
+            "name": "tahun_ajaran",
+            "description": "Tahun ajaran berlakunya SK",
+            "data_type": "string",
+            "example": "2026/2027"
         },
+    {
+    "name": "daftar_wali_kelas",
+    "description": "Daftar penetapan nama guru beserta kelas yang diampu",
+    "data_type": "string",
+    "example": "1. Ustadz Ahmad Roihan Azhari sebagai Wali Kelas A\n2. Ustadz Ramdani, S.Pd.I. sebagai Wali Kelas B",
+    "required_variables": [
         {
-          "name": "daftar_wali_kelas",
-          "description": "Daftar penetapan nama guru beserta kelas yang diampu",
-          "data_type": "string",
-          "example": "1. Ustadz Ahmad Roihan Azhari sebagai Wali Kelas A\n2. Ustadz Ramdani, S.Pd.I. sebagai Wali Kelas B"
+            "name": "jadwal_guru_piket",
+            "description": "Daftar rincian untuk lampiran SK (satu baris per item)",
+            "data_type": "string",
+            "example": "1. Nama / Jabatan : Keterangan"
         }
-      ],
-      "optional_variables": [],
-      "document_structure": {
+    ]
+}
+    ],
+    "optional_variables": [],
+    "document_structure": {
         "header": "Kop Surat Resmi MDTA Darul Muttaqien",
         "title": [
-          "SURAT KEPUTUSAN MUDIR",
-          "Nomor SK",
-          "Tentang Penetapan Wali Kelas"
+            "SURAT KEPUTUSAN MUDIR",
+            "Nomor SK",
+            "Tentang Penetapan Wali Kelas"
         ],
         "opening": "Salam, puji syukur, dan sholawat",
         "konsiderans": [
-          "Menimbang",
-          "Mengingat"
+            "Menimbang",
+            "Mengingat"
         ],
         "diktum": [
-          "MEMUTUSKAN",
-          "Menetapkan",
-          "Kesatu",
-          "Kedua",
-          "Ketiga"
+            "MEMUTUSKAN",
+            "Menetapkan",
+            "Kesatu",
+            "Kedua",
+            "Ketiga"
         ],
         "closing": "Doa pendek, salam penutup, tempat/tanggal, dan tanda tangan Mudir",
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
-      },
-      "template_content": {
+    },
+    "template_content": {
         "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN WALI KELAS\nTAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa guna meningkatkan efektivitas pengelolaan kelas, ketertiban administrasi akademik, dan pembinaan karakter santri pada {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}, dipandang perlu menetapkan Wali Kelas;\n              b. Bahwa nama-nama guru yang tercantum dalam keputusan ini dipandang mampu dan memenuhi syarat untuk melaksanakan tugas sebagai Wali Kelas.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Hasil Rapat Dewan Guru {{nama_madrasah}}.",
-        "diktum": "MEMUTUSKAN\n\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PENETAPAN WALI KELAS TAHUN AJARAN {{tahun_ajaran}}.\n\nKesatu      : Menunjuk dan menetapkan guru-guru berikut sebagai Wali Kelas pada {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}:\n{{daftar_wali_kelas}}\n\nKedua       : Wali Kelas bertugas mengelola administrasi kelas, mencatat kehadiran santri, memantau perkembangan belajar dan akhlak santri, menjalin komunikasi dengan wali santri, serta menyusun laporan hasil belajar (rapor).\n\nKetiga      : Keputusan ini berlaku sejak tanggal ditetapkan dan apabila terdapat kekeliruan akan diperbaiki sebagaimana mestinya.",
+        "diktum": "MEMUTUSKAN\\n\\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PENETAPAN WALI KELAS TAHUN AJARAN {{tahun_ajaran}}.\\n\\nKesatu      : Menunjuk dan menetapkan guru-guru yang namanya tercantum dalam Lampiran Surat Keputusan ini sebagai Wali Kelas pada {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}.\\n\\nKedua       : Wali Kelas bertugas mengelola administrasi kelas, mencatat kehadiran santri, memantau perkembangan belajar dan akhlak santri, menjalin komunikasi dengan wali santri, serta menyusun laporan hasil belajar (rapor).\\n\\nKetiga      : Keputusan ini berlaku sejak tanggal ditetapkan dan apabila terdapat kekeliruan akan diperbaiki sebagaimana mestinya.",
         "penutup": "Demikian Surat Keputusan ini ditetapkan untuk dilaksanakan dengan penuh tanggung jawab. Semoga Allah SWT senantiasa memberikan taufik, hidayah, dan kekuatan kepada kita dalam mengemban amanah pendidikan Islam. Aamiin.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.",
-        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}"
-      },
-      "signature_structure": {
+        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}",
+        "lampiran_sk": {
+            "judul_lampiran": "LAMPIRAN KEPUTUSAN MUDIR {{nama_madrasah}}",
+            "nomor": "{{nomor_surat}}",
+            "tanggal": "{{tanggal_surat}}",
+            "tentang": "Penetapan Wali Kelas Tahun Ajaran {{tahun_ajaran}}",
+            "subjudul_tabel": "DAFTAR PENETAPAN WALI KELAS",
+            "kolom_header": [
+                "No",
+                "Nama Guru",
+                "Tugas / Kelas Diampu"
+            ],
+            "isi_daftar": "{{daftar_wali_kelas}}"
+        }
+    },
+    "signature_structure": {
         "mode": "single",
         "signer_role": "Mudir",
         "default_signer_name": "Yuharman, S.Pd.",
         "stamp_required": true
-      },
-      "usage_instructions": "Data resmi wali kelas MDTA Darul Muttaqien: Wali Kelas A adalah Ustadz Ahmad Roihan Azhari, dan Wali Kelas B adalah Ustadz Ramdani, S.Pd.I.",
-      "ai_instructions": "Gunakan referensi data wali kelas tetap (Kelas A: Ustadz Ahmad Roihan Azhari; Kelas B: Ustadz Ramdani, S.Pd.I.) jika pengguna tidak menyebutkan perubahan formasi.",
-      "version": "1.0.0"
     },
-    {
-      "template_id": "TPL-012",
-      "template_code": "SK-GURU-PIKET",
-      "template_name": "SK Penetapan Guru Piket",
-      "category_id": "CAT-B",
-      "category_name": "SURAT KEPUTUSAN",
-      "document_type": "Surat Keputusan (SK)",
-      "description": "Surat Keputusan Mudir tentang penunjukan dan jadwal Guru Piket harian untuk menjaga ketertiban, kedisiplinan, dan kelancaran kegiatan belajar mengajar di madrasah.",
-      "purpose": "Menetapkan pembagian tugas piket harian dewan guru beserta uraian tugasnya.",
-      "applicable_conditions": [
+    "usage_instructions": "Data resmi wali kelas MDTA Darul Muttaqien: Wali Kelas A adalah Ustadz Ahmad Roihan Azhari, dan Wali Kelas B adalah Ustadz Ramdani, S.Pd.I.",
+    "ai_instructions": "Gunakan referensi data wali kelas tetap (Kelas A: Ustadz Ahmad Roihan Azhari; Kelas B: Ustadz Ramdani, S.Pd.I.) jika pengguna tidak menyebutkan perubahan formasi.",
+    "version": "1.0.0"
+},
+{
+    "template_id": "TPL-012",
+    "template_code": "SK-GURU-PIKET",
+    "template_name": "SK Penetapan Guru Piket",
+    "category_id": "CAT-B",
+    "category_name": "SURAT KEPUTUSAN",
+    "document_type": "Surat Keputusan (SK)",
+    "description": "Surat Keputusan Mudir tentang penunjukan dan jadwal Guru Piket harian untuk menjaga ketertiban, kedisiplinan, dan kelancaran kegiatan belajar mengajar di madrasah.",
+    "purpose": "Menetapkan pembagian tugas piket harian dewan guru beserta uraian tugasnya.",
+    "applicable_conditions": [
         "Awal semester atau awal tahun ajaran baru",
         "Penataan disiplin dan ketertiban harian madrasah"
-      ],
-      "required_variables": [
+    ],
+    "required_variables": [
         {
-          "name": "nama_madrasah",
-          "description": "Nama lengkap madrasah",
-          "data_type": "string",
-          "example": "MDTA Darul Muttaqien"
+            "name": "nama_madrasah",
+            "description": "Nama lengkap madrasah",
+            "data_type": "string",
+            "example": "MDTA Darul Muttaqien"
         },
         {
-          "name": "alamat_madrasah",
-          "description": "Alamat jalan dan dusun madrasah",
-          "data_type": "string",
-          "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
+            "name": "alamat_madrasah",
+            "description": "Alamat jalan dan dusun madrasah",
+            "data_type": "string",
+            "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
         },
         {
-          "name": "desa",
-          "description": "Nama desa lokasi madrasah",
-          "data_type": "string",
-          "example": "Talang Pangeran"
+            "name": "desa",
+            "description": "Nama desa lokasi madrasah",
+            "data_type": "string",
+            "example": "Talang Pangeran"
         },
         {
-          "name": "kecamatan",
-          "description": "Nama kecamatan lokasi madrasah",
-          "data_type": "string",
-          "example": "Teluk Gelam"
+            "name": "kecamatan",
+            "description": "Nama kecamatan lokasi madrasah",
+            "data_type": "string",
+            "example": "Teluk Gelam"
         },
         {
-          "name": "kabupaten",
-          "description": "Nama kabupaten lokasi madrasah",
-          "data_type": "string",
-          "example": "OKI"
+            "name": "kabupaten",
+            "description": "Nama kabupaten lokasi madrasah",
+            "data_type": "string",
+            "example": "OKI"
         },
         {
-          "name": "nomor_surat",
-          "description": "Nomor agenda surat keluar resmi",
-          "data_type": "string",
-          "example": "001/UND/DM/XII/2026"
+            "name": "nomor_surat",
+            "description": "Nomor agenda surat keluar resmi",
+            "data_type": "string",
+            "example": "001/UND/DM/XII/2026"
         },
         {
-          "name": "tanggal_surat",
-          "description": "Tanggal penerbitan surat",
-          "data_type": "date_string",
-          "example": "10 Desember 2026"
+            "name": "tanggal_surat",
+            "description": "Tanggal penerbitan surat",
+            "data_type": "date_string",
+            "example": "10 Desember 2026"
         },
         {
-          "name": "nama_kepala_madrasah",
-          "description": "Nama lengkap Mudir / Kepala Madrasah",
-          "data_type": "string",
-          "example": "Yuharman, S.Pd."
+            "name": "nama_kepala_madrasah",
+            "description": "Nama lengkap Mudir / Kepala Madrasah",
+            "data_type": "string",
+            "example": "Yuharman, S.Pd."
         },
         {
-          "name": "jabatan_penandatangan",
-          "description": "Jabatan penandatangan surat",
-          "data_type": "string",
-          "example": "Mudir MDTA Darul Muttaqien"
+            "name": "jabatan_penandatangan",
+            "description": "Jabatan penandatangan surat",
+            "data_type": "string",
+            "example": "Mudir MDTA Darul Muttaqien"
         },
         {
-          "name": "tahun_ajaran",
-          "description": "Tahun ajaran berjalan",
-          "data_type": "string",
-          "example": "2026/2027"
+            "name": "tahun_ajaran",
+            "description": "Tahun ajaran berjalan",
+            "data_type": "string",
+            "example": "2026/2027"
         },
         {
-          "name": "semester",
-          "description": "Semester berjalan",
-          "data_type": "string",
-          "example": "Genap"
+            "name": "semester",
+            "description": "Semester berjalan",
+            "data_type": "string",
+            "example": "Genap"
         },
+    {
+    "name": "jadwal_guru_piket",
+    "description": "Daftar hari dan nama guru piket yang bertugas",
+    "data_type": "string",
+    "example": "Senin - Rabu : Ustadz Ahmad Roihan Azhari\nKamis - Sabtu : Ustadz Ramdani, S.Pd.I.",
+    "required_variables": [
         {
-          "name": "jadwal_guru_piket",
-          "description": "Daftar hari dan nama guru piket yang bertugas",
-          "data_type": "string",
-          "example": "Senin - Rabu : Ustadz Ahmad Roihan Azhari\nKamis - Sabtu : Ustadz Ramdani, S.Pd.I."
+            "name": "susunan_panitia",
+            "description": "Daftar rincian untuk lampiran SK (satu baris per item)",
+            "data_type": "string",
+            "example": "1. Nama / Jabatan : Keterangan"
         }
-      ],
-      "optional_variables": [],
-      "document_structure": {
+    ]
+}
+    ],
+    "optional_variables": [],
+    "document_structure": {
         "header": "Kop Surat Resmi MDTA Darul Muttaqien",
         "title": [
-          "SURAT KEPUTUSAN MUDIR",
-          "Nomor SK",
-          "Tentang Penetapan Guru Piket"
+            "SURAT KEPUTUSAN MUDIR",
+            "Nomor SK",
+            "Tentang Penetapan Guru Piket"
         ],
         "opening": "Salam, puji syukur, dan sholawat",
         "konsiderans": [
-          "Menimbang",
-          "Mengingat"
+            "Menimbang",
+            "Mengingat"
         ],
         "diktum": [
-          "MEMUTUSKAN",
-          "Menetapkan",
-          "Kesatu",
-          "Kedua",
-          "Ketiga"
+            "MEMUTUSKAN",
+            "Menetapkan",
+            "Kesatu",
+            "Kedua",
+            "Ketiga"
         ],
         "closing": "Doa pendek, salam penutup, tempat/tanggal, dan tanda tangan Mudir",
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
-      },
-      "template_content": {
+    },
+    "template_content": {
         "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN GURU PIKET HARIAN\nSEMESTER {{semester}} TAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa demi menjaga ketertiban, keamanan, kedisiplinan santri, serta kelancaran kegiatan belajar mengajar setiap hari di {{nama_madrasah}}, dipandang perlu menetapkan Guru Piket Harian;\n              b. Bahwa nama-nama guru yang tercantum dalam keputusan ini dipandang mampu melaksanakan tugas piket dengan penuh tanggung jawab.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Tata Tertib {{nama_madrasah}}.",
-        "diktum": "MEMUTUSKAN\n\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PENETAPAN GURU PIKET HARIAN SEMESTER {{semester}} TAHUN AJARAN {{tahun_ajaran}}.\n\nKesatu      : Menetapkan jadwal Guru Piket Harian pada {{nama_madrasah}} sebagai berikut:\n{{jadwal_guru_piket}}\n\nKedua       : Guru Piket bertugas hadir lebih awal sebelum jam pelajaran dimulai, mengondisikan doa/tadarus awal masuk, mencatat kehadiran guru dan santri, menggantikan sementara kelas apabila guru berhalangan hadir, serta mengisi buku piket harian.\n\nKetiga      : Keputusan ini berlaku sejak tanggal ditetapkan dan apabila terdapat kekeliruan akan diperbaiki sebagaimana mestinya.",
+        "diktum": "MEMUTUSKAN\\n\\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PENETAPAN GURU PIKET HARIAN SEMESTER {{semester}} TAHUN AJARAN {{tahun_ajaran}}.\\n\\nKesatu      : Menetapkan jadwal Guru Piket Harian pada {{nama_madrasah}} sebagaimana tercantum dalam Lampiran Surat Keputusan ini.\\n\\nKedua       : Guru Piket bertugas hadir lebih awal sebelum jam pelajaran dimulai, mengondisikan doa/tadarus awal masuk, mencatat kehadiran guru dan santri, menggantikan sementara kelas apabila guru berhalangan hadir, serta mengisi buku piket harian.\\n\\nKetiga      : Keputusan ini berlaku sejak tanggal ditetapkan dan apabila terdapat kekeliruan akan diperbaiki sebagaimana mestinya.",
         "penutup": "Demikian Surat Keputusan ini ditetapkan untuk dilaksanakan dengan penuh tanggung jawab. Semoga Allah SWT senantiasa memberikan taufik, hidayah, dan kekuatan kepada kita dalam mengemban amanah pendidikan Islam. Aamiin.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.",
-        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}"
-      },
-      "signature_structure": {
+        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}",
+        "lampiran_sk": {
+            "judul_lampiran": "LAMPIRAN KEPUTUSAN MUDIR {{nama_madrasah}}",
+            "nomor": "{{nomor_surat}}",
+            "tanggal": "{{tanggal_surat}}",
+            "tentang": "Penetapan Guru Piket Harian Semester {{semester}} Tahun Ajaran {{tahun_ajaran}}",
+            "subjudul_tabel": "JADWAL GURU PIKET HARIAN",
+            "kolom_header": [
+                "No",
+                "Hari Tugas",
+                "Nama Guru Piket"
+            ],
+            "isi_daftar": "{{jadwal_guru_piket}}"
+        }
+    },
+    "signature_structure": {
         "mode": "single",
         "signer_role": "Mudir",
         "default_signer_name": "Yuharman, S.Pd.",
         "stamp_required": true
-      },
-      "usage_instructions": "Sesuaikan pembagian hari piket dengan jadwal mengajar guru di MDTA Darul Muttaqien.",
-      "ai_instructions": "Gunakan placeholder {{jadwal_guru_piket}} jika pembagian hari piket belum diberikan secara rinci oleh pengguna.",
-      "version": "1.0.0"
     },
-    {
-      "template_id": "TPL-013",
-      "template_code": "SK-PANITIA-KEGIATAN",
-      "template_name": "SK Pembentukan Panitia Kegiatan Madrasah",
-      "category_id": "CAT-B",
-      "category_name": "SURAT KEPUTUSAN",
-      "document_type": "Surat Keputusan (SK)",
-      "description": "Surat Keputusan Mudir tentang pembentukan dan penetapan susunan panitia pelaksana suatu kegiatan khusus di madrasah.",
-      "purpose": "Memberikan dasar legalitas dan pembagian kerja bagi panitia kegiatan madrasah (ujian/imtihan, haflah, PHBI, atau penerimaan santri baru).",
-      "applicable_conditions": [
+    "usage_instructions": "Sesuaikan pembagian hari piket dengan jadwal mengajar guru di MDTA Darul Muttaqien.",
+    "ai_instructions": "Gunakan placeholder {{jadwal_guru_piket}} jika pembagian hari piket belum diberikan secara rinci oleh pengguna.",
+    "version": "1.0.0"
+},
+{
+    "template_id": "TPL-013",
+    "template_code": "SK-PANITIA-KEGIATAN",
+    "template_name": "SK Pembentukan Panitia Kegiatan Madrasah",
+    "category_id": "CAT-B",
+    "category_name": "SURAT KEPUTUSAN",
+    "document_type": "Surat Keputusan (SK)",
+    "description": "Surat Keputusan Mudir tentang pembentukan dan penetapan susunan panitia pelaksana suatu kegiatan khusus di madrasah.",
+    "purpose": "Memberikan dasar legalitas dan pembagian kerja bagi panitia kegiatan madrasah (ujian/imtihan, haflah, PHBI, atau penerimaan santri baru).",
+    "applicable_conditions": [
         "Pembentukan Panitia Imtihan / Ujian Akhir Madrasah",
         "Pembentukan Panitia Haflah Akhirussanah / Wisuda Santri",
         "Pembentukan Panitia Peringatan Hari Besar Islam (PHBI) atau PSB"
-      ],
-      "required_variables": [
+    ],
+    "required_variables": [
         {
-          "name": "nama_madrasah",
-          "description": "Nama lengkap madrasah",
-          "data_type": "string",
-          "example": "MDTA Darul Muttaqien"
+            "name": "nama_madrasah",
+            "description": "Nama lengkap madrasah",
+            "data_type": "string",
+            "example": "MDTA Darul Muttaqien"
         },
         {
-          "name": "alamat_madrasah",
-          "description": "Alamat jalan dan dusun madrasah",
-          "data_type": "string",
-          "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
+            "name": "alamat_madrasah",
+            "description": "Alamat jalan dan dusun madrasah",
+            "data_type": "string",
+            "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
         },
         {
-          "name": "desa",
-          "description": "Nama desa lokasi madrasah",
-          "data_type": "string",
-          "example": "Talang Pangeran"
+            "name": "desa",
+            "description": "Nama desa lokasi madrasah",
+            "data_type": "string",
+            "example": "Talang Pangeran"
         },
         {
-          "name": "kecamatan",
-          "description": "Nama kecamatan lokasi madrasah",
-          "data_type": "string",
-          "example": "Teluk Gelam"
+            "name": "kecamatan",
+            "description": "Nama kecamatan lokasi madrasah",
+            "data_type": "string",
+            "example": "Teluk Gelam"
         },
         {
-          "name": "kabupaten",
-          "description": "Nama kabupaten lokasi madrasah",
-          "data_type": "string",
-          "example": "OKI"
+            "name": "kabupaten",
+            "description": "Nama kabupaten lokasi madrasah",
+            "data_type": "string",
+            "example": "OKI"
         },
         {
-          "name": "nomor_surat",
-          "description": "Nomor agenda surat keluar resmi",
-          "data_type": "string",
-          "example": "001/UND/DM/XII/2026"
+            "name": "nomor_surat",
+            "description": "Nomor agenda surat keluar resmi",
+            "data_type": "string",
+            "example": "001/UND/DM/XII/2026"
         },
         {
-          "name": "tanggal_surat",
-          "description": "Tanggal penerbitan surat",
-          "data_type": "date_string",
-          "example": "10 Desember 2026"
+            "name": "tanggal_surat",
+            "description": "Tanggal penerbitan surat",
+            "data_type": "date_string",
+            "example": "10 Desember 2026"
         },
         {
-          "name": "nama_kepala_madrasah",
-          "description": "Nama lengkap Mudir / Kepala Madrasah",
-          "data_type": "string",
-          "example": "Yuharman, S.Pd."
+            "name": "nama_kepala_madrasah",
+            "description": "Nama lengkap Mudir / Kepala Madrasah",
+            "data_type": "string",
+            "example": "Yuharman, S.Pd."
         },
         {
-          "name": "jabatan_penandatangan",
-          "description": "Jabatan penandatangan surat",
-          "data_type": "string",
-          "example": "Mudir MDTA Darul Muttaqien"
+            "name": "jabatan_penandatangan",
+            "description": "Jabatan penandatangan surat",
+            "data_type": "string",
+            "example": "Mudir MDTA Darul Muttaqien"
         },
         {
-          "name": "nama_kegiatan",
-          "description": "Nama kegiatan yang dibentuk kepanitiaannya",
-          "data_type": "string",
-          "example": "Ujian Akhir Madrasah (Imtihan) Tahun Ajaran 2026/2027"
+            "name": "nama_kegiatan",
+            "description": "Nama kegiatan yang dibentuk kepanitiaannya",
+            "data_type": "string",
+            "example": "Ujian Akhir Madrasah (Imtihan) Tahun Ajaran 2026/2027"
         },
         {
-          "name": "tanggal_kegiatan",
-          "description": "Waktu/tanggal pelaksanaan kegiatan",
-          "data_type": "string",
-          "example": "15 s.d. 20 Desember 2026"
+            "name": "tanggal_kegiatan",
+            "description": "Waktu/tanggal pelaksanaan kegiatan",
+            "data_type": "string",
+            "example": "15 s.d. 20 Desember 2026"
         },
         {
-          "name": "susunan_panitia",
-          "description": "Struktur dan nama-nama personil panitia kegiatan",
-          "data_type": "string",
-          "example": "Penanggung Jawab : Yuharman, S.Pd. (Mudir)\nKetua Panitia    : Ustadz Ahmad Roihan Azhari\nSekretaris       : Ustadz Ramdani, S.Pd.I.\nBendahara        : {{nama_bendahara}}"
+            "name": "susunan_panitia",
+            "description": "Struktur dan nama-nama personil panitia kegiatan",
+            "data_type": "string",
+            "example": "Penanggung Jawab : Yuharman, S.Pd. (Mudir)\nKetua Panitia    : Ustadz Ahmad Roihan Azhari\nSekretaris       : Ustadz Ramdani, S.Pd.I.\nBendahara        : {{nama_bendahara}}"
         }
-      ],
-      "optional_variables": [
+    ],
+    "optional_variables": [
+    {
+    "name": "tanggal_rapat",
+    "description": "Tanggal musyawarah pembentukan panitia",
+    "data_type": "date_string",
+    "example": "{{tanggal_rapat}}",
+    "required_variables": [
         {
-          "name": "tanggal_rapat",
-          "description": "Tanggal musyawarah pembentukan panitia",
-          "data_type": "date_string",
-          "example": "{{tanggal_rapat}}"
+            "name": "daftar_santri_lulus",
+            "description": "Daftar rincian untuk lampiran SK (satu baris per item)",
+            "data_type": "string",
+            "example": "1. Nama / Jabatan : Keterangan"
         }
-      ],
-      "document_structure": {
+    ]
+}
+    ],
+    "document_structure": {
         "header": "Kop Surat Resmi MDTA Darul Muttaqien",
         "title": [
-          "SURAT KEPUTUSAN MUDIR",
-          "Nomor SK",
-          "Tentang Pembentukan Panitia Kegiatan"
+            "SURAT KEPUTUSAN MUDIR",
+            "Nomor SK",
+            "Tentang Pembentukan Panitia Kegiatan"
         ],
         "opening": "Salam, puji syukur, dan sholawat",
         "konsiderans": [
-          "Menimbang",
-          "Mengingat",
-          "Memperhatikan"
+            "Menimbang",
+            "Mengingat",
+            "Memperhatikan"
         ],
         "diktum": [
-          "MEMUTUSKAN",
-          "Menetapkan",
-          "Kesatu",
-          "Kedua",
-          "Ketiga",
-          "Keempat"
+            "MEMUTUSKAN",
+            "Menetapkan",
+            "Kesatu",
+            "Kedua",
+            "Ketiga",
+            "Keempat"
         ],
         "closing": "Doa pendek, salam penutup, tempat/tanggal, dan tanda tangan Mudir",
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
-      },
-      "template_content": {
+    },
+    "template_content": {
         "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPEMBENTUKAN PANITIA PELAKSANA\n{{nama_kegiatan}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa untuk menjamin kelancaran, ketertiban, dan kesuksesan pelaksanaan {{nama_kegiatan}} di {{nama_madrasah}}, dipandang perlu membentuk Panitia Pelaksana;\n              b. Bahwa nama-nama yang tercantum dalam Surat Keputusan ini dipandang cakap dan mampu melaksanakan tugas kepanitiaan dengan penuh tanggung jawab.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              3. Program Kerja {{nama_madrasah}}.\n\nMemperhatikan : Hasil Musyawarah Dewan Guru dan Pengurus {{nama_madrasah}} tanggal {{tanggal_rapat}}.",
-        "diktum": "MEMUTUSKAN\n\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PEMBENTUKAN PANITIA PELAKSANA {{nama_kegiatan}}.\n\nKesatu      : Membentuk Panitia Pelaksana {{nama_kegiatan}} yang akan dilaksanakan pada {{tanggal_kegiatan}} dengan susunan sebagai berikut:\n{{susunan_panitia}}\n\nKedua       : Panitia bertugas merencanakan, mempersiapkan, melaksanakan, dan melaporkan hasil pelaksanaan kegiatan secara tertulis kepada Mudir {{nama_madrasah}}.\n\nKetiga      : Segala pembiayaan yang timbul akibat pelaksanaan kegiatan ini dibebankan pada anggaran yang sah dan tidak mengikat.\n\nKeempat     : Keputusan ini berlaku sejak tanggal ditetapkan dan berakhir setelah seluruh rangkaian kegiatan serta laporan pertanggungjawaban selesai dilaksanakan.",
+        "diktum": "MEMUTUSKAN\\n\\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PEMBENTUKAN PANITIA PELAKSANA {{nama_kegiatan}}.\\n\\nKesatu      : Membentuk Panitia Pelaksana {{nama_kegiatan}} yang akan dilaksanakan pada {{tanggal_kegiatan}} dengan susunan sebagaimana tercantum dalam Lampiran Surat Keputusan ini.\\n\\nKedua       : Panitia bertugas merencanakan, mempersiapkan, melaksanakan, dan melaporkan hasil pelaksanaan kegiatan secara tertulis kepada Mudir {{nama_madrasah}}.\\n\\nKetiga      : Segala pembiayaan yang timbul akibat pelaksanaan kegiatan ini dibebankan pada anggaran yang sah dan tidak mengikat.\\n\\nKeempat     : Keputusan ini berlaku sejak tanggal ditetapkan dan berakhir setelah seluruh rangkaian kegiatan serta laporan pertanggungjawaban selesai dilaksanakan.",
         "penutup": "Demikian Surat Keputusan ini ditetapkan untuk dilaksanakan dengan penuh tanggung jawab. Semoga Allah SWT senantiasa memberikan taufik, hidayah, dan kekuatan kepada kita dalam mengemban amanah pendidikan Islam. Aamiin.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.",
-        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}"
-      },
-      "signature_structure": {
+        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}",
+        "lampiran_sk": {
+            "judul_lampiran": "LAMPIRAN KEPUTUSAN MUDIR {{nama_madrasah}}",
+            "nomor": "{{nomor_surat}}",
+            "tanggal": "{{tanggal_surat}}",
+            "tentang": "Pembentukan Panitia Pelaksana {{nama_kegiatan}}",
+            "subjudul_tabel": "SUSUNAN PANITIA PELAKSANA KEGIATAN",
+            "kolom_header": [
+                "No",
+                "Jabatan Kepanitiaan",
+                "Nama Personil"
+            ],
+            "isi_daftar": "{{susunan_panitia}}"
+        }
+    },
+    "signature_structure": {
         "mode": "single",
         "signer_role": "Mudir",
         "default_signer_name": "Yuharman, S.Pd.",
         "stamp_required": true
-      },
-      "usage_instructions": "Ubah nama kegiatan pada {{nama_kegiatan}} dan isi struktur panitia pada {{susunan_panitia}}.",
-      "ai_instructions": "Gunakan template ini untuk semua SK kepanitiaan (Panitia Ujian, Panitia PHBI, Panitia Haflah, Panitia PPDB/PSB).",
-      "version": "1.0.0"
     },
-    {
-      "template_id": "TPL-014",
-      "template_code": "SK-KELULUSAN-SANTRI",
-      "template_name": "SK Penetapan Kelulusan Santri",
-      "category_id": "CAT-B",
-      "category_name": "SURAT KEPUTUSAN",
-      "document_type": "Surat Keputusan (SK)",
-      "description": "Surat Keputusan Mudir tentang penetapan kelulusan santri tingkat akhir MDTA Darul Muttaqien setelah menyelesaikan seluruh program pendidikan dan ujian akhir.",
-      "purpose": "Menetapkan secara resmi status kelulusan santri sebagai dasar penerbitan ijazah/syahadah dan surat keterangan lulus.",
-      "applicable_conditions": [
+    "usage_instructions": "Ubah nama kegiatan pada {{nama_kegiatan}} dan isi struktur panitia pada {{susunan_panitia}}.",
+    "ai_instructions": "Gunakan template ini untuk semua SK kepanitiaan (Panitia Ujian, Panitia PHBI, Panitia Haflah, Panitia PPDB/PSB).",
+    "version": "1.0.0"
+},
+{
+    "template_id": "TPL-014",
+    "template_code": "SK-KELULUSAN-SANTRI",
+    "template_name": "SK Penetapan Kelulusan Santri",
+    "category_id": "CAT-B",
+    "category_name": "SURAT KEPUTUSAN",
+    "document_type": "Surat Keputusan (SK)",
+    "description": "Surat Keputusan Mudir tentang penetapan kelulusan santri tingkat akhir MDTA Darul Muttaqien setelah menyelesaikan seluruh program pendidikan dan ujian akhir.",
+    "purpose": "Menetapkan secara resmi status kelulusan santri sebagai dasar penerbitan ijazah/syahadah dan surat keterangan lulus.",
+    "applicable_conditions": [
         "Akhir tahun ajaran setelah rapat pleno kelulusan dewan guru",
         "Dasar penerbitan Syahadah / Ijazah MDTA dan Surat Keterangan Lulus (TPL-016)"
-      ],
-      "required_variables": [
+    ],
+    "required_variables": [
         {
-          "name": "nama_madrasah",
-          "description": "Nama lengkap madrasah",
-          "data_type": "string",
-          "example": "MDTA Darul Muttaqien"
+            "name": "nama_madrasah",
+            "description": "Nama lengkap madrasah",
+            "data_type": "string",
+            "example": "MDTA Darul Muttaqien"
         },
         {
-          "name": "alamat_madrasah",
-          "description": "Alamat jalan dan dusun madrasah",
-          "data_type": "string",
-          "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
+            "name": "alamat_madrasah",
+            "description": "Alamat jalan dan dusun madrasah",
+            "data_type": "string",
+            "example": "Jl. Mesjid No. 110 Dusun II Desa Talang Pangeran"
         },
         {
-          "name": "desa",
-          "description": "Nama desa lokasi madrasah",
-          "data_type": "string",
-          "example": "Talang Pangeran"
+            "name": "desa",
+            "description": "Nama desa lokasi madrasah",
+            "data_type": "string",
+            "example": "Talang Pangeran"
         },
         {
-          "name": "kecamatan",
-          "description": "Nama kecamatan lokasi madrasah",
-          "data_type": "string",
-          "example": "Teluk Gelam"
+            "name": "kecamatan",
+            "description": "Nama kecamatan lokasi madrasah",
+            "data_type": "string",
+            "example": "Teluk Gelam"
         },
         {
-          "name": "kabupaten",
-          "description": "Nama kabupaten lokasi madrasah",
-          "data_type": "string",
-          "example": "OKI"
+            "name": "kabupaten",
+            "description": "Nama kabupaten lokasi madrasah",
+            "data_type": "string",
+            "example": "OKI"
         },
         {
-          "name": "nomor_surat",
-          "description": "Nomor agenda surat keluar resmi",
-          "data_type": "string",
-          "example": "001/UND/DM/XII/2026"
+            "name": "nomor_surat",
+            "description": "Nomor agenda surat keluar resmi",
+            "data_type": "string",
+            "example": "001/UND/DM/XII/2026"
         },
         {
-          "name": "tanggal_surat",
-          "description": "Tanggal penerbitan surat",
-          "data_type": "date_string",
-          "example": "10 Desember 2026"
+            "name": "tanggal_surat",
+            "description": "Tanggal penerbitan surat",
+            "data_type": "date_string",
+            "example": "10 Desember 2026"
         },
         {
-          "name": "nama_kepala_madrasah",
-          "description": "Nama lengkap Mudir / Kepala Madrasah",
-          "data_type": "string",
-          "example": "Yuharman, S.Pd."
+            "name": "nama_kepala_madrasah",
+            "description": "Nama lengkap Mudir / Kepala Madrasah",
+            "data_type": "string",
+            "example": "Yuharman, S.Pd."
         },
         {
-          "name": "jabatan_penandatangan",
-          "description": "Jabatan penandatangan surat",
-          "data_type": "string",
-          "example": "Mudir MDTA Darul Muttaqien"
+            "name": "jabatan_penandatangan",
+            "description": "Jabatan penandatangan surat",
+            "data_type": "string",
+            "example": "Mudir MDTA Darul Muttaqien"
         },
         {
-          "name": "tahun_ajaran",
-          "description": "Tahun ajaran kelulusan",
-          "data_type": "string",
-          "example": "2026/2027"
+            "name": "tahun_ajaran",
+            "description": "Tahun ajaran kelulusan",
+            "data_type": "string",
+            "example": "2026/2027"
         },
         {
-          "name": "tanggal_rapat_kelulusan",
-          "description": "Tanggal rapat dewan guru penentuan kelulusan",
-          "data_type": "date_string",
-          "example": "{{tanggal_rapat_kelulusan}}"
+            "name": "tanggal_rapat_kelulusan",
+            "description": "Tanggal rapat dewan guru penentuan kelulusan",
+            "data_type": "date_string",
+            "example": "{{tanggal_rapat_kelulusan}}"
         },
         {
-          "name": "daftar_santri_lulus",
-          "description": "Daftar nama santri beserta nomor induk/keterangan kelulusan",
-          "data_type": "string",
-          "example": "1. {{nama_santri_1}} - Lulus\n2. {{nama_santri_2}} - Lulus"
+            "name": "daftar_santri_lulus",
+            "description": "Daftar nama santri beserta nomor induk/keterangan kelulusan",
+            "data_type": "string",
+            "example": "1. {{nama_santri_1}} - Lulus\n2. {{nama_santri_2}} - Lulus"
         }
-      ],
-      "optional_variables": [
+    ],
+    "optional_variables": [
         {
-          "name": "jumlah_peserta_ujian",
-          "description": "Total santri yang mengikuti ujian akhir",
-          "data_type": "string",
-          "example": "{{jumlah_peserta_ujian}}"
+            "name": "jumlah_peserta_ujian",
+            "description": "Total santri yang mengikuti ujian akhir",
+            "data_type": "string",
+            "example": "{{jumlah_peserta_ujian}}"
         }
-      ],
-      "document_structure": {
+    ],
+    "document_structure": {
         "header": "Kop Surat Resmi MDTA Darul Muttaqien",
         "title": [
-          "SURAT KEPUTUSAN MUDIR",
-          "Nomor SK",
-          "Tentang Penetapan Kelulusan Santri"
+            "SURAT KEPUTUSAN MUDIR",
+            "Nomor SK",
+            "Tentang Penetapan Kelulusan Santri"
         ],
         "opening": "Salam, puji syukur, dan sholawat",
         "konsiderans": [
-          "Menimbang",
-          "Mengingat",
-          "Memperhatikan"
+            "Menimbang",
+            "Mengingat",
+            "Memperhatikan"
         ],
         "diktum": [
-          "MEMUTUSKAN",
-          "Menetapkan",
-          "Kesatu",
-          "Kedua",
-          "Ketiga"
+            "MEMUTUSKAN",
+            "Menetapkan",
+            "Kesatu",
+            "Kedua",
+            "Ketiga"
         ],
         "closing": "Doa pendek, salam penutup, tempat/tanggal, dan tanda tangan Mudir",
         "signature": "Penanda tangan tunggal Mudir MDTA Darul Muttaqien"
-      },
-      "template_content": {
+    },
+    "template_content": {
         "kop_surat": "KEMENTERIAN AGAMA KABUPATEN OKI\nMADRASAH DINIYYAH TAKMILIYAH AWWALIYAH (MDTA) DARUL MUTTAQIEN\nDESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI\nAlamat: {{alamat_madrasah}}, Kec. {{kecamatan}}, Kab. {{kabupaten}}",
         "judul_sk": "SURAT KEPUTUSAN MUDIR {{nama_madrasah}}\nNomor: {{nomor_surat}}\n\nTENTANG\nPENETAPAN KELULUSAN SANTRI\nTAHUN AJARAN {{tahun_ajaran}}",
         "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSegala puji bagi Allah SWT yang telah melimpahkan rahmat, taufik, dan hidayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, beserta keluarga, sahabat, dan pengikutnya hingga akhir zaman. Semoga Bapak/Ibu/Saudara senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan, serta kelancaran dalam menjalankan aktivitas sehari-hari. Aamiin.",
         "konsiderans": "Mudir {{nama_madrasah}} Desa {{desa}} Kecamatan {{kecamatan}} Kabupaten {{kabupaten}}:\n\nMenimbang   : a. Bahwa santri tingkat akhir {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}} telah menyelesaikan seluruh program pembelajaran dan mengikuti rangkaian Ujian Akhir Madrasah;\n              b. Bahwa berdasarkan hasil penilaian akademik, praktik ibadah, dan akhlak mulia, perlu ditetapkan kelulusan santri dalam suatu Surat Keputusan Mudir.\n\nMengingat   : 1. Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;\n              2. Peraturan Pemerintah Nomor 55 Tahun 2007 tentang Pendidikan Agama dan Pendidikan Keagamaan;\n              3. Peraturan Menteri Agama Nomor 13 Tahun 2014 tentang Pendidikan Keagamaan Islam;\n              4. Kriteria Kelulusan Santri {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}.\n\nMemperhatikan : Keputusan Rapat Pleno Dewan Guru {{nama_madrasah}} pada tanggal {{tanggal_rapat_kelulusan}}.",
-        "diktum": "MEMUTUSKAN\n\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PENETAPAN KELULUSAN SANTRI TAHUN AJARAN {{tahun_ajaran}}.\n\nKesatu      : Menetapkan nama-nama santri yang tercantum di bawah ini dinyatakan LULUS dari {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}:\n{{daftar_santri_lulus}}\n\nKedua       : Kepada santri yang dinyatakan lulus berhak memperoleh Syahadah / Ijazah Madrasah Diniyah Takmiliyah Awwaliyah sesuai ketentuan yang berlaku.\n\nKetiga      : Keputusan ini berlaku sejak tanggal ditetapkan dan apabila di kemudian hari terdapat kekeliruan akan diperbaiki sebagaimana mestinya.",
+        "diktum": "MEMUTUSKAN\\n\\nMenetapkan  : KEPUTUSAN MUDIR {{nama_madrasah}} TENTANG PENETAPAN KELULUSAN SANTRI TAHUN AJARAN {{tahun_ajaran}}.\\n\\nKesatu      : Menetapkan nama-nama santri yang tercantum dalam Lampiran Surat Keputusan ini dinyatakan LULUS dari {{nama_madrasah}} Tahun Ajaran {{tahun_ajaran}}.\\n\\nKedua       : Kepada santri yang dinyatakan lulus berhak memperoleh Syahadah / Ijazah Madrasah Diniyah Takmiliyah Awwaliyah sesuai ketentuan yang berlaku.\\n\\nKetiga      : Keputusan ini berlaku sejak tanggal ditetapkan dan apabila di kemudian hari terdapat kekeliruan akan diperbaiki sebagaimana mestinya.",
         "penutup": "Demikian Surat Keputusan ini ditetapkan untuk dilaksanakan dengan penuh tanggung jawab. Semoga Allah SWT senantiasa memberikan taufik, hidayah, dan kekuatan kepada kita dalam mengemban amanah pendidikan Islam. Aamiin.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.",
-        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}"
-      },
-      "signature_structure": {
+        "tanda_tangan": "Ditetapkan di : {{desa}}\nPada tanggal  : {{tanggal_surat}}\n\n{{jabatan_penandatangan}},\n\n\n\n{{nama_kepala_madrasah}}",
+        "lampiran_sk": {
+            "judul_lampiran": "LAMPIRAN KEPUTUSAN MUDIR {{nama_madrasah}}",
+            "nomor": "{{nomor_surat}}",
+            "tanggal": "{{tanggal_surat}}",
+            "tentang": "Penetapan Kelulusan Santri Tahun Ajaran {{tahun_ajaran}}",
+            "subjudul_tabel": "DAFTAR SANTRI YANG DINYATAKAN LULUS",
+            "kolom_header": [
+                "No",
+                "Nama Lengkap Santri",
+                "Nomor Induk / Keterangan"
+            ],
+            "isi_daftar": "{{daftar_santri_lulus}}"
+        }
+    },
+    "signature_structure": {
         "mode": "single",
         "signer_role": "Mudir",
         "default_signer_name": "Yuharman, S.Pd.",
         "stamp_required": true
-      },
-      "usage_instructions": "Nomor dan tanggal SK ini juga menjadi rujukan saat menerbitkan Surat Keterangan Lulus (TPL-016) untuk masing-masing santri.",
-      "ai_instructions": "Jangan mengarang daftar nama santri yang lulus jika pengguna belum memberikan daftar namanya.",
-      "version": "1.0.0"
     },
+    "usage_instructions": "Nomor dan tanggal SK ini juga menjadi rujukan saat menerbitkan Surat Keterangan Lulus (TPL-016) untuk masing-masing santri.",
+    "ai_instructions": "Jangan mengarang daftar nama santri yang lulus jika pengguna belum memberikan daftar namanya.",
+    "version": "1.0.0"
+},
     {
       "template_id": "TPL-015",
       "template_code": "KET-AKTIF-BELAJAR",
@@ -5482,7 +5678,12 @@
         if (roleLines.length > 0) {
           inner += '<div>' + roleLines.map(escapeHtml).join('<br>') + '</div>';
         }
-        inner += '<div style="height:46pt;"></div>';
+        const stampSrc = (typeof state !== 'undefined' && state.identitas && state.identitas.stamp_data_url)
+          ? state.identitas.stamp_data_url : '';
+        const stampHtml = stampSrc
+          ? '<img src="' + stampSrc + '" class="surat-stamp-img" alt="Stempel Resmi">'
+          : '';
+        inner += stampHtml + '<div style="height:46pt;"></div>';
         inner += '<div><strong><u>' + escapeHtml(signerName) + '</u></strong></div>';
         return '<div class="surat-ttd-wrap"><div class="surat-ttd-box">' + inner + '</div></div>';
       }
@@ -5529,6 +5730,54 @@
       }
       if (c.tanda_tangan) {
         html += formatSignatureBlock(c.tanda_tangan);
+      }
+
+      // Lampiran SK: dibuat sebagai halaman tersendiri dengan tabel yang aman dari HTML mentah.
+      if (c.lampiran_sk && typeof c.lampiran_sk === 'object') {
+        const lmp = c.lampiran_sk;
+        const judulLmp = escapeHtml(replaceTokens(lmp.judul_lampiran || 'LAMPIRAN KEPUTUSAN'));
+        const noLmp = escapeHtml(replaceTokens(lmp.nomor || '{{nomor_surat}}'));
+        const tglLmp = escapeHtml(replaceTokens(lmp.tanggal || '{{tanggal_surat}}'));
+        const ttgLmp = escapeHtml(replaceTokens(lmp.tentang || ''));
+        const subJudul = escapeHtml(replaceTokens(lmp.subjudul_tabel || 'DAFTAR LAMPIRAN'));
+        const headers = Array.isArray(lmp.kolom_header) && lmp.kolom_header.length === 3
+          ? lmp.kolom_header : ['No', 'Uraian / Jabatan', 'Nama / Keterangan'];
+        const rawList = replaceTokens(lmp.isi_daftar || '').trim();
+        const rowsArr = rawList ? rawList.split('\\n').map(function (r) { return r.trim(); }).filter(Boolean) : [];
+        const tbodyHtml = rowsArr.length ? rowsArr.map(function (line, idx) {
+          const cleanLine = line.replace(/^\\d+[.)]\\s*/, '');
+          let col1 = '', col2 = '';
+          if (cleanLine.indexOf(':') !== -1) {
+            const cIdx = cleanLine.indexOf(':');
+            col1 = cleanLine.slice(0, cIdx).trim();
+            col2 = cleanLine.slice(cIdx + 1).trim();
+          } else if (/\\s+-\\s+/.test(cleanLine)) {
+            const parts = cleanLine.split(/\\s+-\\s+/);
+            col1 = parts[0].trim();
+            col2 = parts.slice(1).join(' - ').trim();
+          } else if (/\\s+sebagai\\s+/i.test(cleanLine)) {
+            const parts = cleanLine.split(/\\s+sebagai\\s+/i);
+            col1 = parts[0].trim();
+            col2 = parts.slice(1).join(' sebagai ').trim();
+          } else {
+            col1 = cleanLine;
+            col2 = '-';
+          }
+          return '<tr><td style="text-align:center;width:30pt;">' + (idx + 1) + '</td>' +
+            '<td style="width:42%;">' + escapeHtml(col1) + '</td><td>' + escapeHtml(col2) + '</td></tr>';
+        }).join('') : '<tr><td style="text-align:center;">1</td><td>...</td><td>...</td></tr>';
+
+        html += '<div class="surat-lampiran-page">' +
+          '<div class="surat-lampiran-header"><div><strong>' + judulLmp + '</strong></div>' +
+          '<table><tr><td style="width:58pt;">Nomor</td><td style="width:8pt;">:</td><td>' + noLmp + '</td></tr>' +
+          '<tr><td>Tanggal</td><td>:</td><td>' + tglLmp + '</td></tr>' +
+          '<tr><td>Tentang</td><td>:</td><td>' + ttgLmp + '</td></tr></table></div>' +
+          '<div class="surat-lampiran-title">' + subJudul + '</div>' +
+          '<table class="surat-lampiran-table"><thead><tr>' +
+          '<th style="width:30pt;">' + escapeHtml(headers[0]) + '</th>' +
+          '<th style="width:42%;">' + escapeHtml(headers[1]) + '</th>' +
+          '<th>' + escapeHtml(headers[2]) + '</th></tr></thead><tbody>' + tbodyHtml + '</tbody></table>' +
+          (c.tanda_tangan ? formatSignatureBlock(c.tanda_tangan) : '') + '</div>';
       }
       return html;
     }
@@ -5818,7 +6067,8 @@
       const mode = typeof paperModeOrBool === 'boolean'
         ? (paperModeOrBool ? 'landscape' : 'portrait')
         : (paperModeOrBool || 'portrait');
-      const sheetClass = 'a4-sheet' + (mode !== 'portrait' ? ' ' + mode : '');
+      const stampMode = document.getElementById('ed-stamp-mode') ? document.getElementById('ed-stamp-mode').value : 'show';
+      const sheetClass = 'a4-sheet' + (mode !== 'portrait' ? ' ' + mode : '') + (stampMode === 'hide' ? ' hide-stamp' : '');
 
       let dynStyle = document.getElementById('dyn-print-page');
       if (!dynStyle) {
@@ -5874,7 +6124,8 @@
       wali_kelas_a: 'Ustadz Ahmad Roihan Azhari',
       wali_kelas_b: 'Ustadz Ramdani, S.Pd.I.',
       logo_size_mm: 34,
-      logo_data_url: DEFAULT_LOGO_DATA_URL
+      logo_data_url: DEFAULT_LOGO_DATA_URL,
+      stamp_data_url: ''
     };
   }
 
@@ -6121,7 +6372,8 @@
     const lblLogo = document.getElementById('ed-logo-size-label');
     if (lblLogo) lblLogo.textContent = logoSize;
 
-    sheet.className = 'a4-sheet' + (orientation !== 'portrait' ? ' ' + orientation : '');
+    const stampMode = document.getElementById('ed-stamp-mode') ? document.getElementById('ed-stamp-mode').value : 'show';
+    sheet.className = 'a4-sheet' + (orientation !== 'portrait' ? ' ' + orientation : '') + (stampMode === 'hide' ? ' hide-stamp' : '');
     sheet.style.padding = margin;
     sheet.style.lineHeight = lineHeight;
     sheet.style.setProperty('--kop-logo-size', logoSize + 'mm');
@@ -6212,12 +6464,24 @@
     };
 
     const allVars = (tpl.required_variables || []).concat(tpl.optional_variables || []);
+    const LONG_LIST_VARS = [
+      'rincian_pembagian_tugas', 'daftar_wali_kelas', 'jadwal_guru_piket',
+      'susunan_panitia', 'daftar_santri_lulus'
+    ];
     const varContainer = document.getElementById('tpl-variables-inputs');
     varContainer.innerHTML = allVars.map(function (v) {
       const preset = Object.prototype.hasOwnProperty.call(defaultValues, v.name) ? defaultValues[v.name] : '';
+      const safePreset = String(preset).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const placeholder = String(v.example || '').replace(/"/g, '&quot;');
+      if (LONG_LIST_VARS.indexOf(v.name) !== -1) {
+        return '<div class="form-group" style="grid-column:1 / -1;">' +
+          '<label>' + v.name + ' <small style="font-weight:400;color:var(--slate-600);">(' + v.description + ' — satu baris per item; pisahkan kolom dengan ":" atau "-")</small></label>' +
+          '<textarea rows="5" data-var-name="' + v.name + '" placeholder="' + placeholder + '">' + safePreset + '</textarea>' +
+          '</div>';
+      }
       return '<div class="form-group">' +
         '<label>' + v.name + ' <small style="font-weight:400;color:var(--slate-600);">(' + v.description + ')</small></label>' +
-        '<input type="text" data-var-name="' + v.name + '" value="' + String(preset).replace(/"/g, '&quot;') + '" placeholder="' + String(v.example || '').replace(/"/g, '&quot;') + '">' +
+        '<input type="text" data-var-name="' + v.name + '" value="' + String(preset).replace(/"/g, '&quot;') + '" placeholder="' + placeholder + '">' +
       '</div>';
     }).join('');
 
@@ -6592,6 +6856,8 @@
     const logoSzEl = document.getElementById('id-logo-size');
     if (logoSzEl) logoSzEl.value = id.logo_size_mm || 34;
     document.getElementById('id-logo-preview').src = id.logo_data_url || DEFAULT_LOGO_DATA_URL;
+    const stampPrev = document.getElementById('id-stamp-preview');
+    if (stampPrev) { if (id.stamp_data_url) stampPrev.src = id.stamp_data_url; else stampPrev.removeAttribute('src'); }
   }
 
   function renderNumberingUI() {
@@ -7012,7 +7278,7 @@
     // Event Editor & Pratinjau Live
     const richEditor = document.getElementById('rich-editor');
     richEditor.addEventListener('input', syncPreviewFromEditor);
-    ['ed-page-orientation', 'ed-page-margin', 'ed-kop-style', 'ed-logo-pos', 'ed-logo-size', 'ed-line-height', 'ed-footer-mode', 'ed-nomor-surat'].forEach(function (elId) {
+    ['ed-page-orientation', 'ed-page-margin', 'ed-kop-style', 'ed-logo-pos', 'ed-logo-size', 'ed-line-height', 'ed-footer-mode', 'ed-nomor-surat', 'ed-stamp-mode'].forEach(function (elId) {
       document.getElementById(elId).addEventListener('change', syncPreviewFromEditor);
       document.getElementById(elId).addEventListener('input', syncPreviewFromEditor);
     });
@@ -7285,6 +7551,39 @@
       r.readAsDataURL(e.target.files[0]);
     });
 
+    // Unggah stempel: konversi latar putih menjadi transparan dan simpan sebagai PNG.
+    const stampFileInput = document.getElementById('id-stamp-file');
+    if (stampFileInput) stampFileInput.addEventListener('change', function (e) {
+      if (!e.target.files || !e.target.files[0]) return;
+      const file = e.target.files[0];
+      if (!/^image\/(png|jpeg|jpg)$/i.test(file.type)) {
+        showToast('Pilih berkas gambar PNG atau JPG.', true);
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth || img.width;
+          canvas.height = img.naturalHeight || img.height;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0);
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const pixels = imageData.data;
+          for (let i = 0; i < pixels.length; i += 4) {
+            if (pixels[i] > 230 && pixels[i + 1] > 230 && pixels[i + 2] > 230) pixels[i + 3] = 0;
+          }
+          ctx.putImageData(imageData, 0, 0);
+          document.getElementById('id-stamp-preview').src = canvas.toDataURL('image/png');
+        };
+        img.onerror = function () { showToast('Gambar stempel tidak dapat dibaca.', true); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
     document.getElementById('form-identitas').addEventListener('submit', async function (e) {
       e.preventDefault();
       try {
@@ -7312,13 +7611,15 @@
         wali_kelas_a: document.getElementById('id-wali-a').value.trim(),
         wali_kelas_b: document.getElementById('id-wali-b').value.trim(),
         logo_size_mm: Math.min(50, Math.max(20, Number(document.getElementById('id-logo-size').value) || 34)),
-        logo_data_url: document.getElementById('id-logo-preview').src
+        logo_data_url: document.getElementById('id-logo-preview').src,
+        stamp_data_url: (document.getElementById('id-stamp-preview') && document.getElementById('id-stamp-preview').getAttribute('src')) || ''
       };
       document.getElementById('ed-logo-size').value = state.identitas.logo_size_mm;
       await StorageService.setCollection('identitas', state.identitas);
       if (GoogleSheetsSync.getConfig().autoSync) {
         const cleanId = Object.assign({}, state.identitas);
         delete cleanId.logo_data_url;
+        delete cleanId.stamp_data_url;
         GoogleSheetsSync.postAction({ action: 'save_identitas', data: cleanId });
       }
       renderIdentitasUI();
